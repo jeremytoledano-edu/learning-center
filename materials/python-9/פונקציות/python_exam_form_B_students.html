@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>מבחן בפייתון – תור ב׳</title><style>
+@page{size:A4;margin:11mm 12mm}
+*{box-sizing:border-box}body{margin:0;color:#111;background:#fff;font:12px/1.35 Arial,'Noto Sans Hebrew',sans-serif;direction:rtl}main{max-width:800px;margin:auto;padding:13px 16px}.toolbar{text-align:left;margin-bottom:6px}.toolbar button{padding:5px 10px;background:#fff;border:1px solid #555;cursor:pointer}.hero{padding:0 0 5px;border-bottom:1px solid #000;margin:0 0 7px;color:#111;background:none}.hero h1{font-size:19px;margin:0 0 3px}.hero p{margin:0;font-size:11px;color:#111}.instructions{border:1px solid #777;padding:5px 8px;margin:5px 0 9px;background:none}.section{font-size:14px;border-bottom:1px solid #999;margin:12px 0 4px;padding-bottom:2px;color:#111}.panel{padding:5px 2px 6px;margin:0;border:0;border-bottom:1px dotted #aaa;break-inside:avoid;page-break-inside:avoid}.num{font-weight:bold;font-size:12px;color:#111;margin:0 0 2px}.prompt{margin:2px 0}.fn{font:11px Consolas,'Courier New',monospace;direction:ltr;unicode-bidi:isolate;display:inline-block}.example{margin:2px 0;font-size:11px;color:#222}pre{direction:ltr;text-align:left;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0 0;padding:4px 7px;border-left:2px solid #777;background:none;color:#111;font:11px/1.25 Consolas,'Courier New',monospace}.choices{list-style:none;margin:3px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}.choices li{padding:0;margin:0}.opt-letter{font-weight:bold;color:#111}.answer{border-right:2px solid #555;padding:3px 8px;margin-top:4px}.bonus{border-right:0}.small{font-size:10px}.identity{display:flex;justify-content:space-between;gap:20px;margin:6px 0 0;font-size:11px}.identity span{white-space:nowrap}
+@media print{main{max-width:none;padding:0}.toolbar{display:none}body{font-size:11px}.hero h1{font-size:17px}.panel{padding:4px 0 5px}pre{font-size:10px;line-height:1.2}.section{margin-top:10px}.choices{font-size:10px}}
+</style></head><body><main><div class="toolbar"><button onclick="window.print()">הדפסה / PDF</button></div><header class="hero"><h1>מבחן בפייתון — פונקציות | תור ב׳</h1><p>כיתה ט׳  |  חלק א׳: 40 נק׳  |  חלק ב׳: 60 נק׳  |  בונוס: עד 8 נק׳</p></header><div class="identity"><span>שם: ____________________________  כיתה: __________</span><span>תאריך: __________</span></div><div class="instructions"><strong>הוראות:</strong> חלק א׳ — בוחרים <strong>3 מתוך 4</strong> (40 נק׳, 13⅓ לכל שאלה); חלק ב׳ — בוחרים <strong>6 מתוך 8</strong> (60 נק׳, 10 לכל שאלה). בונוס — 4 שאלות, 2 נק׳ לכל תשובה נכונה. כתבו פלט מדויק. אין מילונים או רקורסיה.</div><h2 class="section">חלק א׳ — כתיבת פונקציות | 40 נק׳ | לבחור 3 מתוך 4</h2><section class="panel"><div class="num">שאלה 1 — מספרים חיוביים</div><p class="prompt">כתבו פונקציה המקבלת רשימת מספרים שלמים ומחזירה כמה מספרים בה גדולים מ־0.</p><div>שם הפונקציה: <span class="fn">count_positive(nums)</span></div><p class="example">דוגמה: <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">count_positive([-3, 0, 7, 2, -1]) → 2</span></p></section><section class="panel"><div class="num">שאלה 2 — מכפלת הספרות</div><p class="prompt">כתבו פונקציה המקבלת מספר שלם חיובי ומחזירה את מכפלת ספרותיו. יש להשתמש ב־% וב־//, ללא המרה למחרוזת.</p><div>שם הפונקציה: <span class="fn">product_digits(n)</span></div><p class="example">דוגמה: <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">product_digits(234) → 24</span></p></section><section class="panel"><div class="num">שאלה 3 — ספירת אותיות שאינן רווח</div><p class="prompt">כתבו פונקציה המקבלת מחרוזת ומחזירה את מספר התווים שאינם רווח (" ").</p><div>שם הפונקציה: <span class="fn">count_non_spaces(text)</span></div><p class="example">דוגמה: <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">count_non_spaces("hi all") → 5</span></p></section><section class="panel"><div class="num">שאלה 4 — רשימת מספרים אי־זוגיים</div><p class="prompt">כתבו פונקציה המקבלת רשימת מספרים שלמים ומחזירה רשימה חדשה המכילה רק את המספרים האי־זוגיים, לפי סדר הופעתם. אין לשנות את הרשימה המקורית.</p><div>שם הפונקציה: <span class="fn">only_odd(nums)</span></div><p class="example">דוגמה: <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">only_odd([4, 7, 3, 8, 11]) → [7, 3, 11]</span></p></section><h2 class="section">חלק ב׳ — מה הפלט? | 60 נק׳ | לבחור 6 מתוך 8</h2><section class="panel"><div class="num">שאלה 1 — פרמטרים ומשתנים</div><pre>def change(a, b):
+    b = b + 2
+    return a + b
+
+x = 4
+print(change(x, 3))
+print(x)</pre></section><section class="panel"><div class="num">שאלה 2 — הדפסה והחזרה</div><pre>def check(n):
+    print(n - 1)
+    if n &gt; 5:
+        return n % 3
+    return n + 2
+
+print(check(8))
+print(check(4))</pre></section><section class="panel"><div class="num">שאלה 3 — מחרוזת ואינדקסים</div><pre>def build(s):
+    result = ""
+    for i in range(len(s)):
+        if i % 2 == 1:
+            result += s[i]
+        else:
+            result += "#"
+    return result
+
+print(build("python"))
+print(build("code"))</pre></section><section class="panel"><div class="num">שאלה 4 — רשימה מקורית וחדשה</div><pre>def process(a):
+    b = []
+    for x in a:
+        if x &gt; 3:
+            b.append(x - 1)
+    a.append(1)
+    return b
+
+nums = [2, 5, 4]
+print(process(nums))
+print(nums)</pre></section><section class="panel"><div class="num">שאלה 5 — פונקציה בתוך פונקציה</div><pre>def double(n):
+    return n * 2
+
+def compute(a, b):
+    return double(a + b) - a
+
+print(compute(3, 4))
+print(double(compute(2, 1)))</pre></section><section class="panel"><div class="num">שאלה 6 — שינוי פרמטר מקומי</div><pre>def inc(n):
+    n = n * 2
+    return n - 1
+
+def show(n):
+    print(n)
+    print(inc(n))
+
+x = 5
+show(x)
+print(x)</pre></section><section class="panel"><div class="num">שאלה 7 — השוואת שכנים</div><pre>def count_up(a):
+    count = 0
+    for i in range(1, len(a)):
+        if a[i] &gt; a[i - 1]:
+            count += 1
+    return count
+
+print(count_up([2, 4, 4, 7, 1]))
+print(count_up([9, 5, 1]))</pre></section><section class="panel"><div class="num">שאלה 8 — בניית מחרוזת הפוכה חלקית</div><pre>def secret(s):
+    result = ""
+    for ch in s:
+        if ch != "e":
+            result = ch + result
+    return result
+
+print(secret("green"))
+print(secret("hello"))</pre></section><h2 class="section">חלק ג׳ — בונוס AI / API | עד 8 נק׳</h2><section class="panel bonus"><div class="num">בונוס 1 — 2 נק׳</div><p class="prompt">מה נכון לגבי שימוש ב־API?</p><ol class="choices"><li><span class="opt-letter">א. </span>הוא מאפשר לתוכנות לתקשר באמצעות בקשות ותשובות</li><li><span class="opt-letter">ב. </span>הוא תמיד פועל ללא חיבור לרשת</li><li><span class="opt-letter">ג. </span>הוא מחליף את כל פונקציות Python</li><li><span class="opt-letter">ד. </span>הוא שומר אוטומטית את הקוד בענן</li></ol></section><section class="panel bonus"><div class="num">בונוס 2 — 2 נק׳</div><p class="prompt">מה תפקידו של API Key בפרויקט Gemini?</p><ol class="choices"><li><span class="opt-letter">א. </span>לבחור את שפת התשובה</li><li><span class="opt-letter">ב. </span>לזהות ולאשר גישה של הפרויקט לשירות</li><li><span class="opt-letter">ג. </span>להגדיר את מספר המשתנים</li><li><span class="opt-letter">ד. </span>להמיר כל Prompt לתמונה</li></ol></section><section class="panel bonus"><div class="num">בונוס 3 — 2 נק׳</div><p class="prompt">מה נכון לגבי Prompt?</p><ol class="choices"><li><span class="opt-letter">א. </span>הוא חייב להיות באנגלית בלבד</li><li><span class="opt-letter">ב. </span>הוא שם של פונקציית Python קבועה</li><li><span class="opt-letter">ג. </span>ככל שהבקשה ברורה וממוקדת יותר, קל לכוון את התשובה</li><li><span class="opt-letter">ד. </span>הוא התשובה שהשרת מחזיר</li></ol></section><section class="panel bonus"><div class="num">בונוס 4 — 2 נק׳</div><p class="prompt">איזו פעולה מתבצעת לאחר ש־Gemini API מחזיר תשובה לתוכנית?</p><ol class="choices"><li><span class="opt-letter">א. </span>התוכנית יכולה לקרוא ולהציג את תוכן התשובה</li><li><span class="opt-letter">ב. </span>חייבים להתקין מחדש את Python</li><li><span class="opt-letter">ג. </span>נוצר אוטומטית API Key חדש</li><li><span class="opt-letter">ד. </span>מוחקים את כל המשתנים</li></ol></section></main></body></html>
