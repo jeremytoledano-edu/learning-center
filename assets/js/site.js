@@ -133,6 +133,28 @@ function home() {
     materialList(catalog.materials.filter(item => item.date).slice(0, 6), "עדיין אין חומרים שנוספו לאחרונה."));
 }
 
+function pythonExamList(items, subject) {
+  const list = element("ul", null, "materials");
+  const remaining = new Map(items.map(item => [item.url.split("/").pop(), item]));
+  const forms = [["A", "נוסח א׳"], ["B", "נוסח ב׳"]];
+  for (const [form, label] of forms) {
+    const row = colored(element("li", null, "material"), subject);
+    const actions = element("div", null, "actions");
+    row.append(element("h3", label), actions);
+    for (const [audience, name] of [["students", "מבחן"], ["teacher", "פתרון"]]) {
+      const filename = `python_exam_form_${form}_${audience}.html`;
+      const item = remaining.get(filename);
+      if (!item) continue;
+      const action = link(name, "./" + item.url, audience === "students" ? "material-open" : undefined);
+      action.setAttribute("aria-label", label + " – " + name);
+      actions.append(action);
+      remaining.delete(filename);
+    }
+    if (actions.childElementCount) list.append(row);
+  }
+  return remaining.size === items.length ? null : {list, remaining: [...remaining.values()]};
+}
+
 function subjectPage(subject, topic) {
   content.append(heading(subject.name, subject.description));
   if (subject.topics.length) {
@@ -145,7 +167,14 @@ function subjectPage(subject, topic) {
     content.append(topics);
   }
   const items = catalog.materials.filter(item => item.subject === subject.id && (!topic || item.topic === topic));
-  content.append(element("h2", topic || "חומרי לימוד"), materialList(items, "עדיין אין חומרי לימוד בתצוגה זו."));
+  content.append(element("h2", topic || "חומרי לימוד"));
+  const exams = subject.id === "python-9" && topic === "פונקציות" ? pythonExamList(items, subject) : null;
+  if (exams) {
+    content.append(exams.list);
+    if (exams.remaining.length) content.append(materialList(exams.remaining));
+  } else {
+    content.append(materialList(items, "עדיין אין חומרי לימוד בתצוגה זו."));
+  }
 }
 
 function normalize(text) {
