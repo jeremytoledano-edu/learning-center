@@ -1,3 +1,5 @@
+import {nodeSubject, nodeTopic, nodeTitle, nodeCategories, nodeMaterials} from "./node-materials.js";
+
 const content = document.querySelector("#content");
 const navigation = document.querySelector("#navigation");
 const input = document.querySelector("#query");
@@ -39,7 +41,11 @@ function active(node, current) {
   return node;
 }
 
-function renderNavigation(current, topic) {
+function topicLabel(subject, topic) {
+  return subject.id === nodeSubject && topic === nodeTopic ? nodeTitle : topic;
+}
+
+function renderNavigation(current, topic, category) {
   navigation.replaceChildren(element("h2", "מקצועות"));
   if (current) openedSubjects.add(current.id);
   for (const subject of catalog.subjects) {
@@ -67,7 +73,18 @@ function renderNavigation(current, topic) {
       });
       for (const name of subject.topics) {
         const item = element("li");
-        item.append(active(link(name, route("subject", subject.id, name)), current === subject && name === topic));
+        const selected = current === subject && name === topic;
+        item.append(active(link(topicLabel(subject, name), route("subject", subject.id, name)), selected && !category));
+        if (selected && subject.id === nodeSubject && name === nodeTopic) {
+          const children = element("ul", null, "nav-topics");
+          for (const entry of nodeCategories) {
+            const child = element("li");
+            child.append(active(link(entry.title, route("subject", subject.id, name, entry.id)),
+              entry.id === category));
+            children.append(child);
+          }
+          item.append(children);
+        }
         topics.append(item);
       }
       row.append(toggle);
@@ -155,14 +172,52 @@ function pythonExamList(items, subject) {
   return remaining.size === items.length ? null : {list, remaining: [...remaining.values()]};
 }
 
-function subjectPage(subject, topic) {
+function nodePage(subject, category) {
+  content.append(heading(nodeTitle, subject.name));
+  const tabs = colored(element("nav", null, "topic-links"), subject);
+  tabs.setAttribute("aria-label", "קטגוריות NODE");
+  tabs.append(active(link("כל הקטגוריות", route("subject", nodeSubject, nodeTopic)), !category));
+  for (const entry of nodeCategories) {
+    tabs.append(active(link(entry.title, route("subject", nodeSubject, nodeTopic, entry.id)),
+      entry.id === category));
+  }
+  content.append(tabs);
+  for (const entry of nodeCategories.filter(entry => !category || entry.id === category)) {
+    const section = element("section");
+    section.append(element("h2", entry.title));
+    const files = nodeMaterials.filter(item => item.category === entry.id);
+    if (files.length) {
+      const list = element("ul", null, "materials");
+      for (const item of files) {
+        const row = colored(element("li", null, "material"), subject);
+        row.append(link(item.title, "./" + item.url));
+        list.append(row);
+      }
+      section.append(list);
+    } else {
+      section.append(element("p", "אין קבצים בקטגוריה זו כרגע.", "empty"));
+    }
+    content.append(section);
+  }
+  const other = catalog.materials.filter(item => item.subject === nodeSubject
+    && item.topic === nodeTopic && !item.category);
+  if (!category && other.length) {
+    content.append(element("h2", "חומרי לימוד נוספים"), materialList(other));
+  }
+}
+
+function subjectPage(subject, topic, category) {
+  if (subject.id === nodeSubject && topic === nodeTopic) {
+    nodePage(subject, category);
+    return;
+  }
   content.append(heading(subject.name, subject.description));
   if (subject.topics.length) {
     const topics = colored(element("nav", null, "topic-links"), subject);
     topics.setAttribute("aria-label", "נושאי המקצוע");
     topics.append(active(link("כל הנושאים", route("subject", subject.id)), !topic));
     for (const name of subject.topics) {
-      topics.append(active(link(name, route("subject", subject.id, name)), topic === name));
+      topics.append(active(link(topicLabel(subject, name), route("subject", subject.id, name)), topic === name));
     }
     content.append(topics);
   }
@@ -202,13 +257,17 @@ function render() {
   } catch {
     parts = [];
   }
-  const [page, key, topic] = parts;
+  const [page, key, topic, category] = parts;
   if (page === "content") return;
   const subject = page === "subject" && catalog.subjects.find(subject => subject.id === key);
   content.replaceChildren();
-  renderNavigation(subject, topic);
+  renderNavigation(subject, topic, category);
   input.value = page === "search" ? key || "" : "";
-  if (subject && (!topic || subject.topics.includes(topic))) subjectPage(subject, topic);
+  const validCategory = !category || (key === nodeSubject && topic === nodeTopic
+    && nodeCategories.some(entry => entry.id === category));
+  if (subject && (!topic || subject.topics.includes(topic)) && validCategory) {
+    subjectPage(subject, topic, category);
+  }
   else if (page === "search") search(input.value);
   else if (!page || page === "home") home();
   else content.append(heading("העמוד לא נמצא"), link("חזרה לדף הבית", "#home"));
@@ -236,6 +295,11 @@ try {
   const response = await fetch(new URL("../../data/catalog.json", import.meta.url));
   if (!response.ok) throw new Error("Catalog HTTP status " + response.status);
   catalog = await response.json();
+  const nodeCourse = catalog.subjects.find(subject => subject.id === nodeSubject);
+  if (nodeCourse?.topics.includes(nodeTopic)) {
+    catalog.materials.push(...nodeMaterials);
+    nodeCourse.count += nodeMaterials.length;
+  }
   document.querySelector("#search").addEventListener("submit", event => {
     event.preventDefault();
     const query = input.value.trim();
