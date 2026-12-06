@@ -1,0 +1,227 @@
+const content = document.querySelector("#content");
+const navigation = document.querySelector("#navigation");
+const input = document.querySelector("#query");
+const menu = document.querySelector("#menu-button");
+const openedSubjects = new Set();
+const dateFormat = new Intl.DateTimeFormat("he-IL", {dateStyle: "medium", timeZone: "UTC"});
+let catalog;
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function link(text, href, className) {
+  const node = element("a", text, className);
+  node.href = href;
+  return node;
+}
+
+function route(...parts) {
+  return "#" + parts.map(encodeURIComponent).join("/");
+}
+
+function icon(subject) {
+  const node = element("span", subject.icon, "icon");
+  node.setAttribute("aria-hidden", "true");
+  return node;
+}
+
+function colored(node, subject) {
+  node.style.setProperty("--accent", subject.color);
+  return node;
+}
+
+function active(node, current) {
+  if (current) node.setAttribute("aria-current", "page");
+  return node;
+}
+
+function renderNavigation(current, topic) {
+  navigation.replaceChildren(element("h2", "מקצועות"));
+  if (current) openedSubjects.add(current.id);
+  for (const subject of catalog.subjects) {
+    const group = colored(element("div", null, "nav-group"), subject);
+    const row = element("div", null, "nav-row");
+    const subjectLink = active(link("", route("subject", subject.id)), current === subject && !topic);
+    subjectLink.append(icon(subject), element("span", subject.name));
+    row.append(subjectLink);
+    if (subject.topics.length) {
+      const topics = element("ul", null, "nav-topics");
+      topics.id = "topics-" + subject.id;
+      const toggle = element("button", "⌄", "topic-toggle");
+      toggle.type = "button";
+      toggle.setAttribute("aria-label", "תצוגת נושאים: " + subject.name);
+      toggle.setAttribute("aria-controls", topics.id);
+      const update = () => {
+        const expanded = openedSubjects.has(subject.id);
+        topics.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+      };
+      toggle.addEventListener("click", () => {
+        if (openedSubjects.has(subject.id)) openedSubjects.delete(subject.id);
+        else openedSubjects.add(subject.id);
+        update();
+      });
+      for (const name of subject.topics) {
+        const item = element("li");
+        item.append(active(link(name, route("subject", subject.id, name)), current === subject && name === topic));
+        topics.append(item);
+      }
+      row.append(toggle);
+      group.append(row, topics);
+      update();
+    } else {
+      group.append(row);
+    }
+    navigation.append(group);
+  }
+}
+
+function isNew(date) {
+  const age = Date.now() - Date.parse(date);
+  return age >= 0 && age < 14 * 86400000;
+}
+
+function materialList(items, empty) {
+  if (!items.length) return element("p", empty, "empty");
+  const list = element("ul", null, "materials");
+  for (const item of items) {
+    const subject = catalog.subjects.find(subject => subject.id === item.subject);
+    const card = colored(element("li", null, "material"), subject);
+    const meta = element("div", null, "meta");
+    meta.append(element("span", subject.name), element("span", item.topic), element("span", item.type, "type"));
+    if (isNew(item.date)) meta.append(element("span", "חדש", "new"));
+    if (item.date) {
+      const time = element("time", dateFormat.format(new Date(item.date)));
+      time.dateTime = item.date;
+      meta.append(time);
+    }
+    card.append(meta, element("h3", item.title));
+    if (item.description) card.append(element("p", item.description));
+    const actions = element("div", null, "actions");
+    const href = "./" + item.url;
+    const external = link("פתיחה בלשונית חדשה", href);
+    external.target = "_blank";
+    external.rel = "noopener";
+    actions.append(link("פתיחת החומר", href, "material-open"), external);
+    card.append(actions);
+    list.append(card);
+  }
+  return list;
+}
+
+function heading(title, description, className = "section-heading") {
+  const node = element("div", null, className);
+  node.append(element("h1", title));
+  if (description) node.append(element("p", description));
+  return node;
+}
+
+function home() {
+  content.append(heading("מרכז הלמידה", "חומרי לימוד במדעי המחשב ובפיזיקה", "hero"), element("h2", "מקצועות הלימוד"));
+  const grid = element("div", null, "subject-grid");
+  for (const subject of catalog.subjects) {
+    const card = colored(link("", route("subject", subject.id), "subject-card"), subject);
+    card.append(icon(subject), element("h3", subject.name), element("p", subject.description),
+      element("span", subject.count + " חומרי לימוד", "count"));
+    grid.append(card);
+  }
+  content.append(grid, element("h2", "חומרי לימוד שנוספו לאחרונה"),
+    materialList(catalog.materials.filter(item => item.date).slice(0, 6), "עדיין אין חומרים שנוספו לאחרונה."));
+}
+
+function subjectPage(subject, topic) {
+  content.append(heading(subject.name, subject.description));
+  if (subject.topics.length) {
+    const topics = colored(element("nav", null, "topic-links"), subject);
+    topics.setAttribute("aria-label", "נושאי המקצוע");
+    topics.append(active(link("כל הנושאים", route("subject", subject.id)), !topic));
+    for (const name of subject.topics) {
+      topics.append(active(link(name, route("subject", subject.id, name)), topic === name));
+    }
+    content.append(topics);
+  }
+  const items = catalog.materials.filter(item => item.subject === subject.id && (!topic || item.topic === topic));
+  content.append(element("h2", topic || "חומרי לימוד"), materialList(items, "עדיין אין חומרי לימוד בתצוגה זו."));
+}
+
+function normalize(text) {
+  return text.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+function search(query) {
+  const terms = normalize(query).split(" ").filter(Boolean);
+  const items = terms.length ? catalog.materials.filter(item => {
+    const subject = catalog.subjects.find(subject => subject.id === item.subject);
+    const index = normalize([item.title, subject.name, subject.id, item.topic, item.type,
+      item.description, ...item.keywords].join(" "));
+    return terms.every(term => index.includes(term));
+  }) : [];
+  content.append(heading("תוצאות חיפוש", query ? "חיפוש עבור " + query : undefined),
+    element("p", items.length + " חומרי לימוד נמצאו"),
+    materialList(items, "לא נמצאו חומרים מתאימים."));
+}
+
+function render() {
+  let parts;
+  try {
+    parts = location.hash.slice(1).split("/").map(decodeURIComponent);
+  } catch {
+    parts = [];
+  }
+  const [page, key, topic] = parts;
+  if (page === "content") return;
+  const subject = page === "subject" && catalog.subjects.find(subject => subject.id === key);
+  content.replaceChildren();
+  renderNavigation(subject, topic);
+  input.value = page === "search" ? key || "" : "";
+  if (subject && (!topic || subject.topics.includes(topic))) subjectPage(subject, topic);
+  else if (page === "search") search(input.value);
+  else if (!page || page === "home") home();
+  else content.append(heading("העמוד לא נמצא"), link("חזרה לדף הבית", "#home"));
+  const title = content.querySelector("h1").textContent;
+  document.title = title === "מרכז הלמידה" ? "מרכז הלמידה | מדעי המחשב ופיזיקה" : title + " | מרכז הלמידה";
+}
+
+function setMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  document.body.classList.toggle("menu-open", open);
+}
+
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+navigation.addEventListener("click", event => {
+  if (event.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
+try {
+  const response = await fetch(new URL("../../data/catalog.json", import.meta.url));
+  if (!response.ok) throw new Error("Catalog HTTP status " + response.status);
+  catalog = await response.json();
+  document.querySelector("#search").addEventListener("submit", event => {
+    event.preventDefault();
+    const query = input.value.trim();
+    location.hash = query ? route("search", query) : "#home";
+  });
+  window.addEventListener("hashchange", () => {
+    const skip = location.hash === "#content";
+    render();
+    if (!skip) setMenu(false);
+    content.focus();
+    if (!skip) window.scrollTo(0, 0);
+  });
+  if (location.hash === "#content") history.replaceState(null, "", "#home");
+  render();
+} catch (error) {
+  console.error(error);
+  content.replaceChildren(heading("לא ניתן לטעון את קטלוג הלימוד", "אפשר לרענן את הדף ולנסות שוב."));
+}
