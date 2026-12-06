@@ -117,21 +117,6 @@ export const nodeMaterials = [
   },
   {
     "subject": "java-11",
-    "title": "שרשרת חוליות של עצמים תרגיל 1",
-    "topic": "שרשראות חוליות",
-    "category": "02",
-    "type": "PDF",
-    "date": null,
-    "description": "",
-    "keywords": [
-      "NODE",
-      "שרשרת חוליות",
-      "שרשרת חוליות של עצמים"
-    ],
-    "url": "materials/java-11/node/02-%D7%A9%D7%A8%D7%A9%D7%A8%D7%AA%20%D7%97%D7%95%D7%9C%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A2%D7%A6%D7%9E%D7%99%D7%9D%20%D7%AA%D7%A8%D7%92%D7%99%D7%9C%201.pdf"
-  },
-  {
-    "subject": "java-11",
     "title": "תרגיל מסכם",
     "topic": "שרשראות חוליות",
     "category": "03",
