@@ -250,6 +250,11 @@ function subjectPage(subject, topic, category) {
     content.append(topics);
   }
   const items = catalog.materials.filter(item => item.subject === subject.id && (!topic || item.topic === topic));
+  if (subject.id === "mechanics") {
+    const order = ["kinematics_hebrew.html", "kinematics_graphs_hebrew.html", "kinematics_constant_acceleration_hebrew.html"];
+    const rank = item => { const i = order.indexOf(item.url.split("/").pop()); return i < 0 ? order.length : i; };
+    items.sort((a, b) => rank(a) - rank(b));
+  }
   content.append(element("h2", topic || "חומרי לימוד"));
   const exams = subject.id === "python-9" && topic === "פונקציות" ? pythonExamList(items, subject) : null;
   if (exams) {
