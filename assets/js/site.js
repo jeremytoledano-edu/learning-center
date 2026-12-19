@@ -324,7 +324,6 @@ try {
   if (!response.ok) throw new Error("Catalog HTTP status " + response.status);
   catalog = await response.json();
   for(const item of catalog.materials.filter(i=>i.subject==="python-9")){
-    if(item.url.endsWith("/html_first_lesson_presentation.html")){item.title="מבוא ל־HTML עם 1Tools (גרסה קודמת)";item.topic="HTML";}
     item.keywords.push(...(webTopic(item.topic)?["WEB","HTML"]:["Python","פייתון"]));
   }
   const nodeCourse = catalog.subjects.find(subject => subject.id === nodeSubject);
