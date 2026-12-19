@@ -1,0 +1,73 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jeremy Studio Web Development</title><meta name="learning-topic" content="פיתוח אתרים"><meta name="learning-type" content="interactive">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101e31;color:#e8f1fa;font:16px Arial;height:100dvh;display:flex;flex-direction:column}header,nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 16px}header{background:#101e31}strong{font-size:21px;margin-left:12px}b{color:#72e8cd}button,label{background:#243953;color:inherit;border:0;padding:9px 13px;border-radius:7px;font:inherit;cursor:pointer}button:hover,label:hover{background:#365371}#run,.on{background:#73e6cc;color:#102336;font-weight:bold}main{display:flex;direction:ltr;flex:1;min-height:0;gap:2px;background:#34465c}aside{width:196px;background:#16263b;overflow:auto;padding:12px;direction:rtl}aside button{display:block;width:100%;text-align:left;margin:5px 0;direction:ltr;overflow-wrap:anywhere}aside label,aside .new{display:block;text-align:center;margin:10px 0;font-size:15px}section{flex:1;min-width:0;display:flex;flex-direction:column;background:#101b2c}nav{background:#1a2d44;direction:rtl;min-height:54px;padding:8px 14px}nav button{padding:6px 10px;font-size:14px}span{flex:1}textarea,iframe,#editor{flex:1;width:100%;border:0;min-height:0}textarea{background:#101b2c;color:#dcf7f5;resize:none;outline:none;padding:20px;font:18px/1.6 monospace;tab-size:2}iframe{background:white}footer{font-size:14px;color:#c2d4e5}#name{font-family:monospace;text-align:left}#status{color:#86e6d3}#files summary{padding:8px 0}#files button{font:14px monospace}#photo{max-width:90%;max-height:60vh;margin:auto} [hidden]{display:none!important}@media(max-width:820px){main{flex-direction:column}aside{width:100%;max-height:25vh}header,nav,footer{gap:4px;padding:5px;font-size:13px}button,label{padding:6px}strong{font-size:15px}nav{min-height:35px}footer span{display:none}}
+
+@media(min-width:821px){#tree{width:clamp(225px,19vw,310px);flex:none}}
+#files{direction:ltr;margin:14px 0 18px;text-align:left}
+#files details{margin:0 0 10px}
+#files summary{display:flex;align-items:center;gap:8px;cursor:pointer;padding:9px 8px;background:#20344c;border-radius:6px;color:var(--accent);font-size:15px;font-weight:bold;list-style:none}
+#files summary::-webkit-details-marker{display:none}
+#files summary:before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 4px}
+#files details[open] summary:before{transform:rotate(45deg) translateY(-2px)}
+#files summary small{margin-left:auto;color:#c7d5e7;font:13px monospace}
+#files .branch{margin:4px 0 0 15px;border-left:1px solid var(--accent);padding:1px 0 1px 12px}
+#files button{display:flex;align-items:center;gap:7px;background:transparent;color:#d6e1ed;font:14px monospace;padding:8px 6px;margin:2px 0;border-radius:5px}
+#files button:hover,#files summary:hover{background:#304965}
+#files button.on{background:#304965;box-shadow:inset 3px 0 var(--accent);color:white;font-weight:bold}
+#files i{color:var(--accent);font:bold 13px monospace;min-width:23px;text-align:center}
+#files span{min-width:0;overflow-wrap:anywhere}
+#files .empty{font-size:13px;color:#adbed3;padding:7px;text-align:left}
+#files :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+</style>
+<header><strong dir="ltr"><b dir="ltr">&lt;/&gt;</b> Jeremy Studio Web Development</strong><button id="toggle">קבצים</button><button id="run">▶ הרצה</button><label><input type="checkbox" checked id="live"> תצוגה חיה</label><span></span><label>פתיחה<input hidden type="file" id="open" multiple accept=".html,.css,.js,.zip"></label><button id="save">הורדת קובץ</button><button id="zip">הורדת ZIP</button><button id="full">מסך מלא</button></header>
+<main><aside id="tree"><b>הפרויקט שלי</b><div id="files"></div><button class="new" id="add">＋ קובץ חדש</button><label>＋ הוספת תמונה<input type="file" id="upload" hidden multiple accept="image/png,image/jpeg,image/webp,image/gif"></label></aside>
+<section><nav><button id="plus">A+</button><button id="minus">A−</button><button id="del">מחיקה</button><span id="name" dir="ltr"></span></nav><textarea id="source" spellcheck="false" aria-label="קוד"></textarea><div id="editor" hidden></div><img hidden id="photo" alt="תמונה שנבחרה"></section>
+<section><nav><b>תצוגה מקדימה</b><span></span><select id="page" dir="ltr" aria-label="דף לתצוגה"></select></nav><iframe id="view" sandbox="allow-scripts" title="תצוגת האתר" referrerpolicy="no-referrer"></iframe></section></main>
+<footer><div id="status"></div><span>למעבר למחשב אחר הורידו ZIP ופתחו אותו בעורך</span><div id="mode">עורך בסיסי</div></footer>
+<script>
+const $=id=>document.getElementById(id),key='web-studio-v1',src=$('source'),html=n=>/\.html$/i.test(n),pic=n=>n.startsWith('images/'),valid=n=>/^[\w-]+\.(html|css|js)$/i.test(n)||/^images\/[\w.-]+\.(png|jpg|jpeg|gif|webp)$/i.test(n);
+let files={'index.html':'<!DOCTYPE html>\n<html lang="he" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <title>האתר שלי</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>שלום עולם!</h1>\n  <p>זה הדף הראשון שלי.</p>\n  <script src="script.js"><\/script>\n</body>\n</html>','style.css':'body { font-family: Arial; padding: 24px; }\nh1 { color: teal; }','script.js':'// JavaScript'},cur='index.html',page=cur,ed,busy=false,size=18,timer;
+try{let f=JSON.parse(localStorage.getItem(key));if(f&&f['index.html']&&Object.keys(f).every(valid))files=f}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify(files));$('status').textContent='נשמר בדפדפן הזה'}catch{$('status').textContent='השמירה המקומית נכשלה. הורידו גיבוי ZIP'}}
+function changed(){if(busy||pic(cur))return;files[cur]=ed?ed.getValue():src.value;persist();clearTimeout(timer);if($('live').checked)timer=setTimeout(render,400)}
+src.oninput=changed;
+function drawTree(active){
+ const root=$('files'), closed=new Set([...root.children].filter(d=>!d.open).map(d=>d.dataset.kind));
+ root.replaceChildren();$('page').replaceChildren();
+ const groups=[['html','HTML','<>','#ffab81'],['css','CSS','#','#82ccff'],['js','JavaScript','JS','#ffda69'],['images','תמונות','▧','#d9adff']];
+ for(const [kind,label,mark,color] of groups){
+  const names=Object.keys(files).filter(k=>(pic(k)?'images':k.split('.').pop().toLowerCase())===kind);
+  const d=document.createElement('details'),title=document.createElement('summary'),count=document.createElement('small'),branch=document.createElement('div');
+  d.dataset.kind=kind;d.style.setProperty('--accent',color);d.open=!closed.has(kind)||names.includes(active);
+  title.textContent=label;count.textContent=String(names.length);title.append(count);branch.className='branch';d.append(title,branch);root.append(d);
+  if(!names.length){const empty=document.createElement('div');empty.className='empty';empty.dir='rtl';empty.textContent=kind==='images'?'אין תמונות עדיין':'אין קבצים';branch.append(empty)}
+  for(const k of names){
+   const b=document.createElement('button'),icon=document.createElement('i'),name=document.createElement('span');
+   icon.textContent=mark;icon.setAttribute('aria-hidden','true');name.textContent=k.replace('images/','');b.title=k;b.append(icon,name);
+   if(k===active){b.className='on';b.setAttribute('aria-current','true')}
+   b.onclick=()=>show(k);branch.append(b);if(html(k))$('page').add(new Option(k,k));
+  }
+ }
+}
+function show(n){busy=true;cur=n;if(html(n))page=n;$('name').textContent=n;$('del').disabled=n==='index.html';$('photo').hidden=!pic(n);src.hidden=!!ed||pic(n);$('editor').hidden=!ed||pic(n);if(pic(n))$('photo').src=files[n];else if(ed){ed.setValue(files[n]);monaco.editor.setModelLanguage(ed.getModel(),html(n)?'html':n.endsWith('.css')?'css':'javascript')}else src.value=files[n];
+drawTree(n);$('page').value=page;busy=false;render()}
+function render(){let doc=new DOMParser().parseFromString(files[page],'text/html'),path=x=>x.replace(/^\.\//,'');for(let [sel,attr] of [['img[src]','src'],['link[rel=stylesheet][href]','href'],['script[src]','src']])for(let e of doc.querySelectorAll(sel)){let n=path(e.getAttribute(attr));if(!Object.hasOwn(files,n))continue;if(pic(n))e.src=files[n];else if(attr==='href'){let st=doc.createElement('style');st.textContent=files[n];e.replaceWith(st)}else{e.removeAttribute('src');e.textContent=files[n]}}
+let bridge=doc.createElement('script');bridge.textContent="document.addEventListener('click',e=>{let a=e.target.closest('a[href]');if(!a)return;let n=a.getAttribute('href').replace(/^\\.\\//,'');if(/^[\\w-]+\\.html$/i.test(n)){e.preventDefault();parent.postMessage({page:n},'*')}})";doc.head.prepend(bridge);$('view').srcdoc='<!doctype html>'+doc.documentElement.outerHTML}
+window.onmessage=e=>{let n=e.data?.page;if(e.source===$('view').contentWindow&&typeof n==='string'&&html(n)&&Object.hasOwn(files,n)){page=n;$('page').value=n;render()}};
+$('page').onchange=e=>{page=e.target.value;render()};$('toggle').onclick=()=>$('tree').hidden=!$('tree').hidden;$('run').onclick=render;$('live').onchange=()=>{clearTimeout(timer);if($('live').checked)render()};
+$('add').onclick=()=>{let n=prompt('שם קובץ באנגלית עם סיומת html, css או js','about.html');if(!n)return;if(!valid(n)||pic(n)||Object.hasOwn(files,n))return alert('בחרו שם חדש באנגלית ללא רווחים');files[n]=html(n)?'<!doctype html>\n<html lang="he" dir="rtl"><body>\n  <a href="index.html">חזרה</a>\n</body></html>':'';persist();show(n)};
+$('del').onclick=()=>{if(cur!=='index.html'&&confirm('למחוק את '+cur+'?')){delete files[cur];persist();show('index.html')}};
+function download(blob,n){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('save').onclick=async()=>download(pic(cur)?await(await fetch(files[cur])).blob():new Blob([files[cur]],{type:'text/plain;charset=utf-8'}),cur.replace('images/',''));
+function data(f){return new Promise((ok,no)=>{let r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
+$('upload').onchange=async e=>{for(let f of e.target.files){let n='images/'+f.name.replace(/[^\w.-]/g,'_');if(!valid(n)||!/^image\/(png|jpeg|webp|gif)$/.test(f.type))continue;if(files[n]&&!confirm('להחליף את '+n+'?'))continue;files[n]=await data(f);persist();show(cur);prompt('העתיקו לקוד הדף','<img src="'+n+'" width="200" alt="My image">')}e.target.value=''};
+$('zip').onclick=async()=>{if(!window.JSZip)return alert('ייצוא ZIP דורש חיבור לרשת בעת פתיחת העורך');let z=new JSZip;for(let [n,v] of Object.entries(files))pic(n)?z.file(n,v.split(',')[1],{base64:true}):z.file(n,v);download(await z.generateAsync({type:'blob'}),'my-site.zip')};
+$('open').onchange=async e=>{try{let list=[...e.target.files],f=list[0];if(!f)return;if(/\.zip$/i.test(f.name)){if(!window.JSZip)return alert('פתיחת ZIP דורשת טעינת הספרייה מהאינטרנט');let z=await JSZip.loadAsync(f),next={};for(let [n,v] of Object.entries(z.files)){if(!valid(n)||v.dir)continue;next[n]=pic(n)?'data:image/'+n.split('.').pop().toLowerCase().replace(/^jpg$/,'jpeg')+';base64,'+await v.async('base64'):await v.async('string')}if(!Object.hasOwn(next,'index.html'))return alert('נדרש index.html בשורש הפרויקט');if(!confirm('הפתיחה תחליף את הפרויקט הנוכחי. להמשיך?'))return;files=next;show('index.html')}else{for(let file of list){if(!valid(file.name)){alert('בחרו שם קובץ באנגלית ללא רווחים');continue}if(Object.hasOwn(files,file.name)&&!confirm('להחליף את '+file.name+'?'))continue;files[file.name]=await file.text();show(file.name)}}persist()}catch{alert('לא ניתן לפתוח את הקובץ')}finally{e.target.value=''}};
+for(let [id,d] of [['plus',2],['minus',-2]])$(id).onclick=()=>{size=Math.max(12,Math.min(36,size+d));src.style.fontSize=size+'px';ed?.updateOptions({fontSize:size})};
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>alert('נסו F11'));show(cur);persist();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+<script>
+if(window.require){require.config({paths:{vs:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'}});require(['vs/editor/editor.main'],()=>{ed=monaco.editor.create($('editor'),{theme:'vs-dark',automaticLayout:true,fontSize:size,wordWrap:'on',minimap:{enabled:false},tabSize:2,scrollBeyondLastLine:false});ed.onDidChangeModelContent(changed);show(cur);$('mode').textContent='Monaco Editor'})}
+</script></html>

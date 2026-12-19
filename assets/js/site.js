@@ -1,3 +1,30 @@
+const ninth = s => s.id === "python-9";
+const webTopic = name => ["html","web","פיתוח אתרים"].includes(name?.toLowerCase());
+const branches = s => ninth(s) ? ["Python","WEB"] : s.topics;
+function ninthPage(subject, topic) {
+  const web = webTopic(topic);
+  const all = catalog.materials.filter(i => i.subject === subject.id);
+  const nav = colored(element("nav", null, "topic-links"), subject);
+  for (const name of branches(subject)) nav.append(active(link(name, route("subject",subject.id,name)), !!topic && web === (name === "WEB")));
+  content.append(nav);
+  if (!topic || !web) {
+    content.append(element("h2","Python"));
+    const tabs = colored(element("nav", null, "topic-links"), subject);
+    for (const n of subject.topics.filter(n=>!webTopic(n) && n!=="Python"))
+      tabs.append(active(link(n,route("subject",subject.id,n)),topic===n));
+    content.append(tabs);
+    if(topic && topic!=="Python") content.append(element("h3",topic));
+    const items=all.filter(i=>!webTopic(i.topic) && (!topic || topic==="Python" || i.topic===topic));
+    const exams=topic==="פונקציות" ? pythonExamList(items,subject) : null;
+    if(exams){content.append(exams.list);if(exams.remaining.length)content.append(materialList(exams.remaining));}
+    else content.append(materialList(items,"עדיין אין חומרים בנושא זה."));
+  }
+  if (!topic || web) {
+    content.append(element("h2","WEB"));
+    const rank=i=>i.url.endsWith("/web-studio.html")?0:i.url.endsWith("/jeremy-html-lesson.html")?1:2;
+    content.append(materialList(all.filter(i=>webTopic(i.topic)).sort((a,b)=>rank(a)-rank(b))));
+  }
+}
 import {nodeSubject, nodeTopic, nodeTitle, nodeCategories, nodeMaterials} from "./node-materials.js";
 
 const content = document.querySelector("#content");
@@ -71,9 +98,9 @@ function renderNavigation(current, topic, category) {
         else openedSubjects.add(subject.id);
         update();
       });
-      for (const name of subject.topics) {
+      for (const name of branches(subject)) {
         const item = element("li");
-        const selected = current === subject && name === topic;
+        const selected = current === subject && (ninth(subject) ? !!topic && name === (webTopic(topic) ? "WEB" : "Python") : name === topic);
         item.append(active(link(topicLabel(subject, name), route("subject", subject.id, name)), selected && !category));
         if (selected && subject.id === nodeSubject && name === nodeTopic) {
           const children = element("ul", null, "nav-topics");
@@ -212,6 +239,7 @@ function subjectPage(subject, topic, category) {
     return;
   }
   content.append(heading(subject.name, subject.description));
+  if (ninth(subject)) return ninthPage(subject,topic);
   if (subject.topics.length) {
     const topics = colored(element("nav", null, "topic-links"), subject);
     topics.setAttribute("aria-label", "נושאי המקצוע");
@@ -265,7 +293,7 @@ function render() {
   input.value = page === "search" ? key || "" : "";
   const validCategory = !category || (key === nodeSubject && topic === nodeTopic
     && nodeCategories.some(entry => entry.id === category));
-  if (subject && (!topic || subject.topics.includes(topic)) && validCategory) {
+  if (subject && (!topic || subject.topics.includes(topic) || branches(subject).includes(topic)) && validCategory) {
     subjectPage(subject, topic, category);
   }
   else if (page === "search") search(input.value);
@@ -295,6 +323,10 @@ try {
   const response = await fetch(new URL("../../data/catalog.json", import.meta.url));
   if (!response.ok) throw new Error("Catalog HTTP status " + response.status);
   catalog = await response.json();
+  for(const item of catalog.materials.filter(i=>i.subject==="python-9")){
+    if(item.url.endsWith("/html_first_lesson_presentation.html")){item.title="מבוא ל־HTML עם 1Tools (גרסה קודמת)";item.topic="HTML";}
+    item.keywords.push(...(webTopic(item.topic)?["WEB","HTML"]:["Python","פייתון"]));
+  }
   const nodeCourse = catalog.subjects.find(subject => subject.id === nodeSubject);
   if (nodeCourse?.topics.includes(nodeTopic)) {
     catalog.materials.push(...nodeMaterials);
