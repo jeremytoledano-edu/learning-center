@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="learning-title" content="מטלה 1 – האפליקציה הראשונה שלי באנדרואיד">
+<meta name="learning-topic" content="מבוא לאנדרואיד">
+<meta name="learning-type" content="interactive">
+<meta name="description" content="היכרות עם Activity, XML, View, findViewById ומאזינים ב־Java, כולל שאלון והגשת פרויקט ZIP.">
+<meta name="keywords" content="Android, Java, Activity, XML, View, Listener, findViewById, הגרלת מספר">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מטלה 1 | האפליקציה הראשונה שלי באנדרואיד</title>
+<style>
+:root{--ink:#172635;--muted:#516376;--accent:#12664e;--blue:#244c9a;--line:#dce5e8;--bg:#f3f7f8;--soft:#e9f6ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Segoe UI",sans-serif;font-size:16px;line-height:1.65}main{max-width:1000px;margin:auto;padding:24px}header{background:#153e35;color:white;padding:32px;border-radius:18px;margin-bottom:20px}header p{margin:4px 0;color:#d8eae4}h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:12px 0}h2{font-size:24px;color:var(--accent);margin:0 0 16px}h3{font-size:18px;margin:20px 0 5px}p{margin:6px 0 12px}section{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;margin:18px 0}nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}nav a{border:1px solid var(--line);padding:6px 12px;border-radius:8px;text-decoration:none;background:white;color:var(--accent);font-weight:bold;font-size:14px}ol,ul{padding-right:23px;margin:8px 0}li{margin:4px 0}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid var(--line);padding:8px 12px;text-align:right}th{background:#eaf2f1}code,kbd{font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:isolate;color:#244c9a;font-size:.94em}code{background:#edf2f9;padding:2px 4px;border-radius:4px}pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#172635;color:#ecf6fa;border-radius:10px;padding:15px;font-size:14px;line-height:1.55;tab-size:4}pre code{color:inherit;background:transparent;padding:0;font-size:inherit}.note{background:#eaf5ef;border-right:4px solid var(--accent);padding:12px 15px;border-radius:6px;margin:14px 0}.warning{background:#fff5e4;border-right:4px solid #c98a19;padding:12px 15px;border-radius:6px;margin:14px 0}.hero{display:grid;grid-template-columns:1fr 260px;align-items:center;gap:30px}.phone{background:#20292f;padding:8px;border-radius:28px;width:225px;margin:auto;box-shadow:0 12px 30px #1a382829}.screen{background:white;min-height:340px;border-radius:22px;text-align:center;padding:28px 15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.screen strong{font-size:18px}.screen output{font-size:60px;color:var(--blue);font-weight:bold;line-height:1.2}.screen small{color:var(--muted)}button{font:inherit;cursor:pointer;border:0;border-radius:8px;background:var(--accent);color:white;padding:9px 16px;font-weight:bold}button:hover{filter:brightness(.9)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d8a22f;outline-offset:3px}.screen button{background:var(--blue);border-radius:24px}.tree{background:#f1f5f7;color:var(--ink);font-size:15px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{padding:14px;border:1px solid var(--line);border-radius:10px;background:#f8fbfa;text-align:center}.tile strong{display:block}.flow{display:flex;align-items:stretch;justify-content:center;gap:6px;flex-wrap:wrap;margin:18px 0}.flow div{flex:1;min-width:110px;border:1px solid var(--line);background:#eff7f3;padding:12px;text-align:center;border-radius:9px;font-size:14px;font-weight:bold}.flow span{align-self:center;color:var(--accent);font-weight:bold;font-size:21px}.quiz fieldset{border:1px solid var(--line);margin:12px 0;padding:12px 15px;border-radius:10px;min-width:0}.quiz legend{font-weight:bold;padding:0 5px}.quiz label,.checks label{display:flex;align-items:flex-start;gap:8px;padding:4px 0;cursor:pointer}.quiz input,.checks input{accent-color:var(--accent);margin-top:7px;flex-shrink:0}.quiz .good{background:#e9f7ee;border-color:#77b88e}.quiz .bad{background:#fff0ef;border-color:#e9a59f}.feedback{font-weight:bold;margin-top:8px;font-size:14px}.good .feedback{color:#12664e}.bad .feedback{color:#a62a26}.actions{display:flex;gap:10px;flex-wrap:wrap}.secondary{background:#edf1f3;color:#263a46}.result{margin:12px 0;font-size:19px;font-weight:bold;color:var(--accent)}.muted{font-size:14px;color:var(--muted)}footer{font-size:13px;color:var(--muted);margin:20px 0}footer a{color:var(--blue)}#print{float:left;margin:0 0 8px 8px}
+@media(max-width:650px){main{padding:12px}header,section{padding:18px}.hero,.pair{grid-template-columns:1fr}.flow{flex-direction:column}.flow span{transform:rotate(-90deg)}th,td{padding:6px}.phone{width:205px}}
+@media print{@page{size:A4;margin:13mm}body{background:white;font-size:11pt;line-height:1.45}main{padding:0;max-width:none}header{background:white!important;color:#153e35;border-bottom:2px solid #153e35;border-radius:0;padding:0 0 12px}header p{color:var(--muted)}section{padding:12px 0;border:0;margin:8px 0}nav,#print,.actions,.screen button{display:none}h2,h3{break-after:avoid}pre,table,.note,.warning,.tile,fieldset,.phone{break-inside:avoid}pre{background:#f5f5f5;color:#111;border:1px solid #ccc;font-size:9.5pt}pre code{color:#111}.phone{box-shadow:none}.screen{min-height:220px}.hero{grid-template-columns:1fr 200px}.quiz fieldset{margin:8px 0}.quiz label{padding:1px 0}.flow{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body><main>
+<header><button id="print" class="secondary" onclick="window.print()">הדפסה / PDF</button><p>מדעי המחשב · כיתה י״א · Android Studio / Java</p><h1>מטלה 1 – האפליקציה הראשונה שלי באנדרואיד</h1><p>מעצבים מסך, מחברים רכיבים לקוד ומגיבים לאירוע לחיצה.</p></header>
+<section class="hero"><div><h2>מה נבנה?</h2><p>אפליקציה פשוטה המגרילה מספר בין 1 ל־100 ומציגה אותו על המסך בכל לחיצה על כפתור.</p><ul><li>נכיר את מבנה הפרויקט וה־Activity.</li><li>נוסיף רכיבים גרפיים בעורך המסך.</li><li>נחבר אותם לקוד באמצעות <code>findViewById</code>.</li><li>נפעיל קוד Java בעקבות אירוע לחיצה.</li></ul><p class="muted">נסו ללחוץ על הכפתור בהדמיה.</p></div><div class="phone"><div class="screen"><strong>הגרלת מספרים</strong><small>המספר שהוגרל</small><output id="number" aria-live="polite">0</output><button id="demo">הגרל מספר</button></div></div></section>
+<nav aria-label="שלבי המטלה"><a href="#s1">1. פרויקט</a><a href="#s2">2. Activity</a><a href="#s3">3. עיצוב XML</a><a href="#s4">4. Java</a><a href="#s5">5. הרצה</a><a href="#s6">6. תרגול</a><a href="#quiz">7. שאלון</a><a href="#submit">8. הגשה</a></nav>
+<section id="s1"><h2>שלב 1 – פתיחת פרויקט חדש</h2><ol><li>פתחו את Android Studio ובחרו <bdi><b>New Project</b></bdi>.</li><li>בחרו בתבנית <bdi><b>No Activity</b></bdi> – בשלב הבא ניצור את המסך בעצמנו.</li><li>מלאו את הפרטים הבאים:</li></ol><table><thead><tr><th>מאפיין</th><th>ערך</th></tr></thead><tbody><tr><td>Name</td><td><code>MyFirstProject</code></td></tr><tr><td>Language (אם מופיע)</td><td>Java</td></tr><tr><td>Minimum SDK</td><td>API 24</td></tr></tbody></table><p>לחצו על <b>Finish</b> והמתינו לסיום טעינת הפרויקט וה־Gradle Sync.</p></section>
+<section id="s2"><h2>שלב 2 – יצירת Activity</h2><p><b>Activity</b> היא מחלקה באנדרואיד האחראית לניהול מסך ולהתנהגות שלו.</p><ol><li>בחלון Project, לחצו לחיצה ימנית על חבילת המחלקות של הפרויקט תחת <code>app → java</code>.</li><li>בחרו <bdi><b>New → Activity → Empty Views Activity</b></bdi>. שימו לב: לא Empty Activity המבוססת על Compose.</li><li>הגדירו את שם המחלקה והמסך:</li></ol><table><tr><th>מאפיין</th><th>ערך</th></tr><tr><td>Activity Name</td><td><code>MyFirstActivity</code></td></tr><tr><td>Layout Name</td><td><code>activity_my_first</code></td></tr><tr><td>Source Language</td><td>Java</td></tr><tr><td>Launcher Activity</td><td>סמנו אם האפשרות מופיעה</td></tr></table><p>לחצו Finish. עץ הפרויקט יכלול בין היתר:</p><pre class="tree">MyFirstProject
+└── app
+    ├── java (or kotlin+java)
+    │   └── com.example.myfirstproject
+    │       └── MyFirstActivity.java
+    └── res
+        └── layout
+            └── activity_my_first.xml</pre><div class="pair"><div class="tile"><strong>XML</strong>מגדיר מה המשתמש רואה.</div><div class="tile"><strong>Java</strong>מגדיר מה האפליקציה עושה.</div></div><div class="note">אם הפעילות לא הוגדרה אוטומטית כמסך פתיחה, ודאו שבקובץ <code>AndroidManifest.xml</code> היא מוגדרת עם <code>android:exported="true"</code> ועם מסנן <code>MAIN / LAUNCHER</code>. בקשו מהמורה עזרה במידת הצורך.</div></section>
+<section id="s3"><h2>שלב 3 – עיצוב המסך באמצעות XML</h2><h3>א. מציאת עורך המסך</h3><p>פתחו: <code>app → res → layout → activity_my_first.xml</code>.</p><table><tr><th>מצב</th><th>תפקיד</th></tr><tr><td>Design</td><td>עיצוב גרפי באמצעות גרירת רכיבים.</td></tr><tr><td>Code</td><td>עריכת קוד XML.</td></tr><tr><td>Split</td><td>הצגת הקוד והעיצוב יחד.</td></tr></table>
+<h3>ב. מהו View?</h3><p>רכיב גרפי בממשק המשתמש הוא עצם מטיפוס <code>View</code> או מטיפוס שיורש ממנו. לכל רכיב תכונות, למשל גודל, צבע וטקסט.</p><table><tr><th>רכיב</th><th>תפקיד</th></tr><tr><td><code>TextView</code></td><td>הצגת טקסט או מספר</td></tr><tr><td><code>Button</code></td><td>כפתור לחיץ</td></tr><tr><td><code>EditText</code></td><td>קבלת טקסט מהמשתמש</td></tr><tr><td><code>CheckBox</code></td><td>תיבת סימון</td></tr></table>
+<h3>ג. הוספת רכיבים</h3><ol><li>עברו למצב Design.</li><li>מתוך חלון <b>Palette</b> גררו <code>TextView</code> למסך.</li><li>גררו מתחתיו <code>Button</code>. אפשר להשתמש ב־TextView הקיים אם נוצר כזה.</li><li>בחרו בכל רכיב ובחלון <b>Attributes</b> עדכנו את התכונות לפי הטבלה.</li></ol>
+<table><tr><th>תכונה</th><th>TextView</th><th>Button</th></tr><tr><td><code>id</code></td><td><code>tvNumber</code></td><td><code>btnRandom</code></td></tr><tr><td><code>text</code></td><td>0</td><td>הגרל מספר</td></tr><tr><td><code>textSize</code></td><td><code>48sp</code></td><td><code>20sp</code></td></tr><tr><td><code>layout_width</code></td><td><code>wrap_content</code></td><td><code>wrap_content</code></td></tr><tr><td><code>layout_height</code></td><td><code>wrap_content</code></td><td><code>wrap_content</code></td></tr></table><p>מקמו את שני הרכיבים במרכז המסך, אחד מתחת לשני. אם המסך מבוסס על <code>ConstraintLayout</code>, חברו לכל רכיב אילוצים אופקיים ואנכיים (למשל באמצעות גרירת העיגולים בגבולות הרכיב).</p>
+<h3>ד. למה צריך ID?</h3><p>המזהה מאפשר לנו לאתר את הרכיב מהקוד. עברו למצב Split ומצאו את שורות המזהים של הרכיבים:</p><pre><code>android:id="@+id/tvNumber"
+android:id="@+id/btnRandom"</code></pre><p>כל רכיב שנרצה לשלוט בו בקוד יקבל מזהה ייחודי. <code>@+id/</code> מגדיר מזהה חדש במשאבי האפליקציה.</p></section>
+<section id="s4"><h2>שלב 4 – כתיבת קוד Java</h2>
+<h3>א. הכרת הפעולה onCreate</h3><p>פתחו את <code>MyFirstActivity.java</code>. מערכת ההפעלה מפעילה את הפעולה <code>onCreate</code> בעת יצירת ה־Activity. בתוכה נמצאת השורה הבאה, הטוענת את המסך:</p><pre><code>setContentView(R.layout.activity_my_first);</code></pre>
+<h3>ב. הגדרת משתני הפניה</h3><p>בראש המחלקה (מחוץ לפעולות) הגדירו משתנים שיחזיקו הפניות לעצמים הגרפיים.</p><pre><code>private Button btnRandom;
+private TextView tvNumber;</code></pre>
+<h3>ג. קישור בין XML ל־Java – findViewById</h3><p>בתוך <code>onCreate</code>, לאחר השורה <code>setContentView</code>, הוסיפו:</p><pre><code>btnRandom = findViewById(R.id.btnRandom);
+tvNumber = findViewById(R.id.tvNumber);</code></pre><div class="pair"><div class="tile"><strong>XML</strong><code>android:id="@+id/btnRandom"</code></div><div class="tile"><strong>Java</strong><code>Button btnRandom</code></div></div><p style="text-align:center"><b>←</b> <code>findViewById(R.id.btnRandom)</code></p><div class="note"><b>חשוב:</b> לא יצרנו כפתור חדש באמצעות <code>new Button</code>. העצם נוצר בעת טעינת המסך. הפעולה מחפשת אותו לפי המזהה ומחזירה אליו הפניה, כך שנוכל לשלוט בו.</div>
+<h3>ד. מהו מאזין (Listener)?</h3><p>בתוכניות Java שכתבנו בעבר, הקוד התקדם לפי סדר הפעולות שקבענו. באנדרואיד, חלק גדול מהקוד מופעל בתגובה לפעולות המשתמש – לחיצה, הקלדה או בחירה. כל פעולה כזו היא <b>אירוע (Event)</b>.</p><p><b>מאזין</b> מאפשר להגדיר מה יקרה באירוע מסוים. כדי להגיב ללחיצה על הכפתור, נחבר אליו מאזין מסוג <code>OnClickListener</code> בתוך <code>onCreate</code>:</p><pre><code>btnRandom.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        // Code to execute when clicked
+    }
+});</code></pre><ul><li><code>setOnClickListener</code> מחברת את המאזין לכפתור.</li><li><code>onClick</code> היא פעולה שמערכת אנדרואיד מזמנת בכל לחיצה על הכפתור.</li><li><code>v</code> הוא הרכיב שעליו המשתמש לחץ.</li></ul>
+<h3>ה. הגרלה והצגת המספר</h3><p>בתוך <code>onClick</code> כתבו:</p><pre><code>int num = (int)(Math.random() * 100) + 1;
+tvNumber.setText("" + num);</code></pre><p>השורה הראשונה מגרילה מספר שלם בתחום 1–100. השורה השנייה ממירה את המספר למחרוזת ומעדכנת את הטקסט המוצג ב־TextView.</p>
+<div class="flow"><div>לחיצה על הכפתור</div><span>←</span><div>המאזין מגיב<br><code>onClick</code></div><span>←</span><div>הגרלת מספר<br><code>Math.random()</code></div><span>←</span><div>עדכון המסך<br><code>setText</code></div></div>
+<h3>ו. הקוד המלא להשוואה</h3><p>בדקו שהקוד שלכם מכיל את החלקים הבאים. שמרו על שורת ה־package המקורית שלכם ועל קוד טיפול בתצוגה שנוצר אוטומטית, אם קיים.</p><pre><code>package com.example.myfirstproject;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MyFirstActivity extends AppCompatActivity {
+
+    private Button btnRandom;
+    private TextView tvNumber;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_my_first);
+
+        btnRandom = findViewById(R.id.btnRandom);
+        tvNumber = findViewById(R.id.tvNumber);
+
+        btnRandom.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                int num = (int)(Math.random() * 100) + 1;
+                tvNumber.setText("" + num);
+            }
+        });
+    }
+}</code></pre><p class="muted">זהו הקוד הבסיסי של הפעילות. אם Android Studio יצר קוד EdgeToEdge ו־WindowInsets אוטומטית, ניתן להשאירו כל עוד מזהה רכיב השורש שהקוד משתמש בו (בדרך כלל main) נשמר.</p></section>
+<section id="s5"><h2>שלב 5 – הרצה ובדיקה</h2><p>בחרו אמולטור או מכשיר אנדרואיד מחובר ולחצו על Run. סמנו לאחר בדיקה:</p><div class="checks"><label><input type="checkbox">האפליקציה נפתחת ללא שגיאות.</label><label><input type="checkbox">רכיב הטקסט והכפתור נראים במסך.</label><label><input type="checkbox">לחיצה מפעילה הגרלה ומציגה את המספר.</label><label><input type="checkbox">במספר לחיצות, כל התוצאות בתחום 1–100.</label><label><input type="checkbox">כל לחיצה מפעילה הגרלה נוספת (ייתכן שאותו מספר יוגרל שוב).</label></div></section>
+<section id="s6"><h2>שלב 6 – משימת המשך עצמאית</h2><ol><li>שנו את צבע הכפתור ואת גודל הטקסט של המספר.</li><li>שנו את ההגרלה לתחום 1–6, כמו קוביית משחק.</li><li>הוסיפו כפתור בשם "איפוס". לחיצה עליו תציג 0.</li><li>הוסיפו <code>TextView</code> נוסף שיציג אם המספר שהוגרל זוגי או אי־זוגי. בעת איפוס נקו גם את ההודעה.</li></ol><div class="note"><b>אתגר:</b> הציגו מונה המציין כמה פעמים המשתמש לחץ על כפתור ההגרלה מאז פתיחת המסך.</div></section>
+<section><h2>מושגים שכדאי להכיר</h2><table><tr><th>מושג</th><th>משמעות</th></tr><tr><td>Activity</td><td>מחלקה המנהלת מסך</td></tr><tr><td>XML / Layout</td><td>מבנה המסך ותכונות רכיביו</td></tr><tr><td>View</td><td>רכיב בממשק משתמש</td></tr><tr><td>ID</td><td>מזהה רכיב</td></tr><tr><td><code>onCreate</code></td><td>פעולה המופעלת בעת יצירת הפעילות</td></tr><tr><td><code>setContentView</code></td><td>טעינת המסך</td></tr><tr><td><code>findViewById</code></td><td>איתור רכיב וקבלת הפניה לעצם</td></tr><tr><td>Event</td><td>אירוע בממשק המשתמש</td></tr><tr><td>Listener</td><td>מאזין לאירוע</td></tr><tr><td><code>onClick</code></td><td>פעולה שמופעלת בלחיצה</td></tr><tr><td><code>setText</code></td><td>עדכון הטקסט של הרכיב</td></tr></table></section>
+<section id="quiz" class="quiz"><h2>שלב 7 – שאלון אמריקאי</h2><p>בחרו תשובה אחת לכל שאלה. בסיום לחצו "בדיקת תשובות" לקבלת ציון ומשוב.</p><form id="quizForm"><div id="questions"></div><div class="actions"><button type="submit">בדיקת תשובות</button><button type="reset" class="secondary">איפוס שאלון</button></div><p class="result" id="result" role="status" aria-live="polite"></p></form></section>
+<section id="submit"><h2>שלב 8 – שמירת הפרויקט והגשה ב־Classroom</h2><ol><li>ודאו שהאפליקציה פועלת ושמרו את כל הקבצים: <code>File → Save All</code>.</li><li>ב־Android Studio בחרו <code>File → Export → Export to Zip File</code> (בחלק מהגרסאות האפשרות מופיעה ישירות בתפריט File).</li><li>בחרו תיקייה לשמירת הקובץ ותנו לו שם המכיל שם פרטי, שם משפחה ומספר מטלה, לדוגמה: <code>David_Cohen_Android_01.zip</code>.</li><li>ודאו שקובץ ה־ZIP נוצר ושיש בתוכו את כל הפרויקט, לרבות תיקיית <code>app</code> וקובצי Gradle. אם אין אפשרות Export בגרסה שלכם, צרו ZIP של תיקיית הפרויקט המלאה לאחר שמירה.</li><li>פתחו את המטלה המתאימה ב־Google Classroom.</li><li>בחרו הוספה או יצירה (Add or create) → קובץ (File) והעלו את קובץ ה־ZIP.</li><li>לחצו על <b>הגשה (Turn in)</b> וודאו שהמטלה סומנה כהוגשה.</li></ol><div class="warning"><b>מה מגישים?</b> קובץ ZIP של פרויקט Android Studio המלא. לא רק קוד Java, לא רק קובץ XML ולא קובץ APK. כך המורה יוכל לפתוח את הפרויקט, לבדוק את הקוד ולהריץ אותו.</div></section>
+<footer>מקורות לעיון: <a href="https://developer.android.com/studio/projects/create-project">יצירת פרויקט</a> · <a href="https://developer.android.com/reference/android/view/View">View</a> · <a href="https://developer.android.com/develop/ui/views/touch-and-input/input-events">אירועים ומאזינים</a> · <a href="https://android-course.cornellappdev.com/resources/submitting-your-projects">ייצוא פרויקט ל־ZIP</a></footer>
+</main>
+<script>
+"use strict";
+document.getElementById("demo").addEventListener("click",()=>{document.getElementById("number").textContent=String(Math.floor(Math.random()*100)+1)});
+const questions=[
+["מהו Activity?",["קובץ המכיל רק צבעים","מחלקה המנהלת מסך והתנהגות שלו","רכיב להצגת מספר בלבד","קובץ ZIP של הפרויקט"],1,"Activity מנהלת את המסך ואת האינטראקציה בו."],
+["מהו התפקיד העיקרי של קובץ ה־XML במטלה?",["להגריל מספרים","לבצע הידור של Java","לשמור את הציון בשאלון","להגדיר את מבנה המסך ואת תכונות הרכיבים"],3,"ה־XML מגדיר את ממשק המשתמש."],
+["איזה רכיב מתאים להצגת המספר שהוגרל?",["TextView","EditText","CheckBox","Activity"],0,"TextView מיועד להצגת טקסט."],
+["לשם מה מגדירים id לרכיב?",["כדי לשנות אוטומטית את צבעו","כדי להפעיל הגרלה","כדי לזהות אותו ולאתר אותו מתוך הקוד","כדי לקבוע את גרסת אנדרואיד"],2,"המזהה משמש לאיתור הרכיב בקוד."],
+["מתי מערכת אנדרואיד מפעילה את onCreate?",["רק בלחיצה על הכפתור","כאשר נוצר ה־Activity","כאשר מייצאים ZIP","בכל שינוי צבע"],1,"onCreate מופעלת בעת יצירת ה־Activity."],
+["מה עושה setContentView?",["מגרילה מספר","מוחקת את המסך","יוצרת מאזין","טוענת את פריסת המסך עבור ה־Activity"],3,"setContentView מציגה את ה־Layout שהוגדר."],
+["מה מחזירה findViewById כאשר נמצא רכיב מתאים?",["הפניה לעצם הרכיב","את הטקסט שהמשתמש הקליד","מספר אקראי","את שם קובץ ה־XML"],0,"הפעולה מחזירה הפניה לעצם קיים המתאים למזהה."],
+["איזו שורה מחברת את משתנה הכפתור לרכיב במסך?",["btnRandom.setText(\"0\");","btnRandom = new Button(this);","btnRandom = findViewById(R.id.btnRandom);","btnRandom = null;"],2,"findViewById מאתרת את הכפתור שכבר קיים במסך."],
+["מהו Event באפליקציה?",["שם התיקייה של הפרויקט","אירוע, למשל לחיצה של המשתמש","קוד XML בלבד","פעולה שמייצאת ZIP"],1,"לחיצה היא דוגמה לאירוע."],
+["מה מטרת setOnClickListener?",["לשנות את הטקסט","להחליף את ה־Activity","לשמור קובץ","לקשר לכפתור מאזין לאירוע לחיצה"],3,"הפעולה רושמת מאזין שיגיב ללחיצה."],
+["מתי יופעל הקוד שבתוך onClick?",["בכל לחיצה על הכפתור שאליו חובר המאזין","רק בפתיחת Android Studio","רק בעת יצירת הפרויקט","בכל פעם שהמסך נטען, ללא לחיצה"],0,"מערכת אנדרואיד מזמנת את onClick כאשר הכפתור נלחץ."],
+["איזו פעולה תציג את המספר num ב־TextView?",["tvNumber.findViewById(num);","tvNumber.setOnClickListener(num);","tvNumber.setText(\"\" + num);","System.out.println(num);"],2,"setText מעדכנת את הטקסט והשרשור הופך את המספר למחרוזת."],
+["מה תחום המספרים בביטוי (int)(Math.random() * 100) + 1?",["0–100","1–100","0–99","1–99"],1,"ההמרה ל־int נותנת 0–99, ולאחר הוספת 1 מקבלים 1–100."]
+];
+const root=document.getElementById("questions");
+questions.forEach(([q,opts],i)=>{
+ const fs=document.createElement("fieldset");fs.id="q"+i;
+ const lg=document.createElement("legend");lg.textContent=(i+1)+". "+q;fs.append(lg);
+ opts.forEach((opt,j)=>{const label=document.createElement("label");const radio=document.createElement("input");radio.type="radio";radio.name="q"+i;radio.value=j;const span=document.createElement("span");span.dir="auto";span.textContent=opt;label.append(radio,span);fs.append(label)});
+ const fb=document.createElement("div");fb.className="feedback";fb.setAttribute("aria-live","polite");fs.append(fb);root.append(fs);
+});
+document.getElementById("quizForm").addEventListener("submit",e=>{
+ e.preventDefault();let correct=0,answered=0;
+ questions.forEach(([q,opts,ans,ex],i)=>{
+  const fs=document.getElementById("q"+i);const chosen=fs.querySelector("input:checked");const fb=fs.querySelector(".feedback");const ok=chosen&&Number(chosen.value)===ans;
+  if(chosen)answered++;if(ok)correct++;
+  fs.classList.toggle("good",!!ok);fs.classList.toggle("bad",!ok);
+  fb.textContent=ok?"נכון! "+ex:(chosen?"לא נכון. ":"לא נענתה. ")+"התשובה הנכונה: "+opts[ans]+". "+ex;
+ });
+ document.getElementById("result").textContent="ציון: "+Math.round(correct/questions.length*100)+" מתוך 100 · "+correct+" תשובות נכונות מתוך "+questions.length+" · נענו "+answered+" שאלות";
+});
+document.getElementById("quizForm").addEventListener("reset",()=>{
+ document.querySelectorAll(".quiz fieldset").forEach(fs=>{fs.classList.remove("good","bad");fs.querySelector(".feedback").textContent=""});document.getElementById("result").textContent="";
+});
+</script>
+</body>
+</html>
