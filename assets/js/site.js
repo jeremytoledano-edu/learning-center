@@ -333,8 +333,16 @@ try {
   }
   const nodeCourse = catalog.subjects.find(subject => subject.id === nodeSubject);
   if (nodeCourse?.topics.includes(nodeTopic)) {
-    catalog.materials.push(...nodeMaterials);
-    nodeCourse.count += nodeMaterials.length;
+    for (const item of nodeMaterials) {
+      const index = catalog.materials.findIndex(material => material.url === item.url);
+      if (index === -1) {
+        catalog.materials.push(item);
+        nodeCourse.count++;
+      } else {
+        const generated = catalog.materials[index];
+        catalog.materials[index] = {...generated, ...item, date: item.date ?? generated.date};
+      }
+    }
   }
   document.querySelector("#search").addEventListener("submit", event => {
     event.preventDefault();
