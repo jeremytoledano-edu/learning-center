@@ -60,15 +60,15 @@ export const nodeMaterials = [
     "title": "חוליות של מספרים תרגיל 2",
     "topic": "שרשראות חוליות",
     "category": "01",
-    "type": "PDF",
+    "type": "תרגול",
     "date": null,
-    "description": "",
+    "description": "שישה תרגילים מונחים עם דוגמאות וקוד בדיקה",
     "keywords": [
       "NODE",
       "שרשרת חוליות",
       "שרשרת חוליות בסיסית"
     ],
-    "url": "materials/java-11/node/01-%D7%97%D7%95%D7%9C%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%AA%D7%A8%D7%92%D7%99%D7%9C%202.pdf"
+    "url": "materials/java-11/node/node_numbers_02.html"
   },
   {
     "subject": "java-11",
