@@ -1,4 +1,4 @@
-"""Index public HTML without modifying any teaching material."""
+"""Index public HTML and Queue PDFs without modifying any teaching material."""
 import argparse
 from collections import defaultdict
 from datetime import date
@@ -61,7 +61,11 @@ def material(path, subject, topics, dates):
     relative = path.relative_to(ROOT).as_posix()
     parts = path.relative_to(ROOT / "materials" / subject["id"]).parts
     parser = Metadata()
-    parser.feed(path.read_text(encoding="utf-8-sig", errors="replace"))
+    if path.suffix.lower() == ".pdf":
+        parser.meta["learning-type"] = "practice"
+        parser.meta["learning-title"] = path.stem
+    else:
+        parser.feed(path.read_text(encoding="utf-8-sig", errors="replace"))
     meta = parser.meta
     raw_topic = meta.get("learning-topic") or (parts[0] if len(parts) > 1 else "")
     match = next((topic for topic in topics if normalized(raw_topic) in
@@ -102,7 +106,10 @@ def main():
         items = [material(path, subject, topics, dates)
                  for path in sorted(folder.rglob("*"))
                  if path.is_file() and not path.is_symlink()
-                 and path.suffix.lower() in {".html", ".htm"}
+                 and (path.suffix.lower() in {".html", ".htm"}
+                      or (subject["id"] == "java-11"
+                          and path.parent == folder / "Queue"
+                          and path.suffix.lower() == ".pdf"))
                  and not any(part.startswith(".") for part in path.relative_to(folder).parts)]
         by_topic = defaultdict(int)
         for item in items:
