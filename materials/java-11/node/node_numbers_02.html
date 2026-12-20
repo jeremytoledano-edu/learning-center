@@ -1,0 +1,152 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>חוליות של מספרים תרגיל 2</title><meta name="learning-topic" content="שרשראות חוליות"><meta name="learning-type" content="practice"><meta name="description" content="שישה תרגילים מונחים בשרשראות חוליות: מחיקה, הוספה, העתקה, מיון, כפילויות והיפוך"><meta name="keywords" content="NODE, Java, שרשרת חוליות, תרגול, רקורסיה"><style>
+@page{size:A4;margin:11mm 13mm}
+:root{--ink:#182a3a;--accent:#275d70;--line:#b9cbd3}
+*{box-sizing:border-box}body{font:11pt/1.37 Arial,sans-serif;color:var(--ink);margin:0}header{border-bottom:2px solid var(--accent);padding-bottom:7px;margin-bottom:9px}
+.kicker{font-size:10pt;color:#426979}h1{font-size:20pt;line-height:1.1;margin:4px 0}h2{font-size:15pt;margin:4px 0}h3{font-size:12pt;color:var(--accent);margin:8px 0 3px}p{margin:4px 0}code,pre,.chain{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"Liberation Mono",monospace}code{display:inline-block;font-size:.93em}pre{font-size:9.7pt;line-height:1.22;text-align:left;margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere}.signature{padding:6px 7px;border:1px solid var(--line);border-radius:4px;background:#f5f8fa}.java{border:1px solid var(--line);padding:7px 9px;border-radius:4px;background:#f7f9fa}.examples{border:1px solid var(--line);padding:5px 9px;margin:7px 0;border-radius:5px}.example-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 13px;padding:3px 0}.example-row>span:first-child{font-weight:bold;min-width:119px;font-size:10pt}.chain{display:inline-flex;align-items:center;gap:2px;font-size:10pt;vertical-align:middle;white-space:nowrap}.node{min-width:26px;padding:2px 5px;border:1px solid #597b8c;background:#e8f1f3;border-radius:3px;text-align:center}.arrow{color:#345564}.null{font-size:9pt;color:#49616e}.guide{margin:4px 0}.guide ol{margin:4px 0;padding-right:21px}.guide li{margin:3px 0}.check{border-right:3px solid var(--accent);padding:4px 8px;margin:6px 0}table{width:100%;border-collapse:collapse;font-size:10pt;margin:6px 0}th,td{padding:3px 5px;border:1px solid var(--line);text-align:center}th{background:#edf3f5}.test{break-inside:avoid}.page{break-after:page}.page:last-child{break-after:auto}footer{font-size:9pt;color:#58707c;text-align:left;border-top:1px solid var(--line);padding-top:4px;margin-top:8px}
+@media screen{body{background:#edf2f5;padding:12px;max-width:215mm;margin:0 auto}.page{background:#fff;padding:10mm;margin-bottom:12px;box-shadow:0 2px 12px #0001}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.toolbar strong{font-size:16pt}.toolbar button{border:0;border-radius:5px;padding:9px 18px;background:#275d70;color:white;font:inherit;cursor:pointer}.toc{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}.toc a{color:var(--accent);text-decoration:none;background:white;border:1px solid var(--line);border-radius:6px;padding:4px 9px}.chain{flex-wrap:wrap}}
+@media print{.toolbar,.toc{display:none}.signature,.java,.node,th{background:#fff}.node{border-color:#555}.page{color:#111}h1,h3{color:#111}}
+@media screen and (max-width:650px){.page{padding:14px}.chain{white-space:normal}th,td{padding:3px}.node{min-width:21px;padding:1px 3px}}
+</style></head><body><div class="toolbar"><strong>חוליות של מספרים – תרגיל 2</strong><button onclick="window.print()">הדפסה</button></div><nav class="toc" aria-label="מעבר לשאלות"><a href="#q1">1. מחיקה</a><a href="#q2">2. הוספה</a><a href="#q3">3. העתקה</a><a href="#q4">4א. הוספה ממוינת</a><a href="#q5">4ב. מיון</a><a href="#q6">5. כפילויות</a><a href="#q7">6א. עותק הפוך</a><a href="#q8">6ב. רקורסיה</a></nav><section class="page" id="q1"><header><div class="kicker">כיתה י״א · מבני נתונים · NODE</div><h1>שאלה 1 – מחיקת כל ההופעות של ערך</h1></header><div class="check"><b>הנחיות:</b> כתבו את הפעולות לפי הכותרות הנתונות והשתמשו בקוד הבדיקה. בכל השאלות יש לעבוד עם <code>Node&lt;Integer&gt;</code> בלבד, ללא מערכים או מבני נתונים נוספים, מלבד המערך המותר במפורש בשאלה 6א׳.</div><div class="task"><p>כתבו פעולה המקבלת שרשרת חוליות <b>לא ריקה</b> של מספרים שלמים ומספר שלם <code>num</code>. הפעולה תמחק את כל החוליות שערכן שווה לו ותחזיר את ראש השרשרת המעודכנת. אם כל החוליות נמחקו, יוחזר <code>null</code>.</p><pre class="signature">public static Node&lt;Integer&gt; removeAll(Node&lt;Integer&gt; head, int num)</pre></div><div class="examples"><div class="example-row"><span>לפני המחיקה</span><span class="chain" dir="ltr"><span class="node">4</span><span class="arrow">→</span><span class="node">7</span><span class="arrow">→</span><span class="node">7</span><span class="arrow">→</span><span class="node">2</span><span class="arrow">→</span><span class="node">7</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="null">null</span></span></div><div class="example-row"><span>אחרי מחיקת 7</span><span class="chain" dir="ltr"><span class="node">4</span><span class="arrow">→</span><span class="node">2</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="null">null</span></span></div></div><div class="guide"><h3>שלב א׳ – תכנון</h3><ol><li>מחיקה בתחילת השרשרת: <span class="chain" dir="ltr"><span class="node">7</span><span class="arrow">→</span><span class="node">4</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="null">null</span></span> מה יקרה ל־<code>head</code>? האם ייתכן שיש למחוק כמה חוליות בתחילת השרשרת?</li><li>מחיקת חוליות רצופות: <span class="chain" dir="ltr"><span class="node">4</span><span class="arrow">→</span><span class="node">7</span><span class="arrow">→</span><span class="node">7</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="null">null</span></span> לאן מתקדם המצביע לאחר מחיקה? האם תמיד נכון להתקדם?</li><li>מחיקה באמצע השרשרת: <span class="chain" dir="ltr"><span class="node">4</span><span class="arrow">→</span><span class="node">7</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="null">null</span></span> כיצד מחברים את החוליה שלפני הנמחקת לזו שאחריה? באיזו פעולת <code>Node</code> משתמשים?</li></ol></div><p><b>שלב ב׳ – מימוש:</b> כתבו את <code>removeAll</code> תוך התייחסות לשלושת המצבים.</p><div class="check"><b>בדקו את עצמכם:</b> מתי הפעולה מחזירה <code>null</code>? מדוע יש להחזיר את <code>head</code> המעודכן ולא להגדיר את הפעולה כ־<code>void</code>?</div><div class="test"><h3>בדיקה באמצעות main</h3><p>העתיקו את הקוד ובדקו את הפעולה שכתבתם.</p><pre class="java">public static void main(String[] args) {
+    Node&lt;Integer&gt; a = new Node&lt;&gt;(7, new Node&lt;&gt;(4, new Node&lt;&gt;(9)));
+    Node&lt;Integer&gt; b =
+        new Node&lt;&gt;(4, new Node&lt;&gt;(7,
+        new Node&lt;&gt;(7,
+        new Node&lt;&gt;(9))));
+    Node&lt;Integer&gt; c = new Node&lt;&gt;(4, new Node&lt;&gt;(7, new Node&lt;&gt;(9)));
+    Node&lt;Integer&gt; d = new Node&lt;&gt;(7, new Node&lt;&gt;(7, new Node&lt;&gt;(7)));
+    Node&lt;Integer&gt; e = new Node&lt;&gt;(4, new Node&lt;&gt;(5, new Node&lt;&gt;(6)));
+
+    a = removeAll(a, 7);
+    b = removeAll(b, 7);
+    c = removeAll(c, 7);
+    d = removeAll(d, 7);
+    e = removeAll(e, 7);
+
+    System.out.println(&quot;A: &quot; + a);
+    System.out.println(&quot;B: &quot; + b);
+    System.out.println(&quot;C: &quot; + c);
+    System.out.println(&quot;D: &quot; + d);
+    System.out.println(&quot;E: &quot; + e);
+}</pre></div><footer>חוליות של מספרים – תרגיל 2 | עמוד 1 מתוך 8</footer></section><section class="page" id="q2"><header><div class="kicker">כיתה י״א · מבני נתונים · NODE</div><h1>שאלה 2 – הוספת חוליה לסוף השרשרת</h1></header><div class="task"><p>כתבו פעולה המקבלת שרשרת חוליות של מספרים שלמים (ייתכן שהיא ריקה) ומספר שלם <code>num</code>. הפעולה תיצור חוליה חדשה עם הערך <code>num</code>, תוסיף אותה לסוף השרשרת ותחזיר את ראשה.</p><pre class="signature">public static Node&lt;Integer&gt; insertAtEnd(Node&lt;Integer&gt; head, int num)</pre></div><div class="examples"><div class="example-row"><span>לפני הוספת 12</span><span class="chain" dir="ltr"><span class="node">3</span><span class="arrow">→</span><span class="node">8</span><span class="arrow">→</span><span class="node">5</span><span class="arrow">→</span><span class="null">null</span></span></div><div class="example-row"><span>אחרי ההוספה</span><span class="chain" dir="ltr"><span class="node">3</span><span class="arrow">→</span><span class="node">8</span><span class="arrow">→</span><span class="node">5</span><span class="arrow">→</span><span class="node">12</span><span class="arrow">→</span><span class="null">null</span></span></div><div class="example-row"><span>לפני (שרשרת ריקה)</span><span class="chain" dir="ltr"><span class="null">null</span></span></div><div class="example-row"><span>אחרי הוספת 12</span><span class="chain" dir="ltr"><span class="node">12</span><span class="arrow">→</span><span class="null">null</span></span></div></div><div class="guide"><h3>שלב א׳ – תכנון</h3><ol><li>כיצד מזהים שרשרת ריקה, ומה צריך להחזיר במקרה זה?</li><li>כיצד מוצאים את החוליה האחרונה?</li><li>כיצד מחברים את החוליה החדשה לחוליה האחרונה?</li><li>מדוע הפעולה צריכה להחזיר את ראש השרשרת?</li></ol></div><p><b>שלב ב׳ – מימוש:</b> כתבו את <code>insertAtEnd</code>.</p><div class="test"><h3>בדיקה באמצעות main</h3><p>העתיקו את הקוד ובדקו את הפעולה שכתבתם.</p><pre class="java">public static void main(String[] args) {
+    Node&lt;Integer&gt; a = new Node&lt;&gt;(3, new Node&lt;&gt;(8, new Node&lt;&gt;(5)));
+    Node&lt;Integer&gt; b = new Node&lt;&gt;(10);
+    Node&lt;Integer&gt; c = null;
+
+    a = insertAtEnd(a, 12);
+    b = insertAtEnd(b, 20);
+    c = insertAtEnd(c, 30);
+
+    System.out.println(&quot;A: &quot; + a);
+    System.out.println(&quot;B: &quot; + b);
+    System.out.println(&quot;C: &quot; + c);
+
+    // Add another value to C
+    c = insertAtEnd(c, 40);
+    System.out.println(&quot;C: &quot; + c);
+}</pre></div><footer>חוליות של מספרים – תרגיל 2 | עמוד 2 מתוך 8</footer></section><section class="page" id="q3"><header><div class="kicker">כיתה י״א · מבני נתונים · NODE</div><h1>שאלה 3 – יצירת עותק של שרשרת</h1></header><div class="task"><p>כתבו פעולה המקבלת שרשרת חוליות של מספרים שלמים ומחזירה שרשרת חדשה עם אותם הערכים ובאותו סדר. <b>חובה ליצור חוליות חדשות</b>; אין להשתמש בחוליות המקוריות. אין לשנות את המקור.</p><pre class="signature">public static Node&lt;Integer&gt; copy(Node&lt;Integer&gt; head)</pre></div><div class="examples"><div class="example-row"><span>שרשרת מקורית</span><span class="chain" dir="ltr"><span class="node">5</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="node">2</span><span class="arrow">→</span><span class="null">null</span></span></div><div class="example-row"><span>שרשרת חדשה</span><span class="chain" dir="ltr"><span class="node">5</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="node">2</span><span class="arrow">→</span><span class="null">null</span></span></div></div><p>למרות הערכים הזהים, מדובר בחוליות שונות בזיכרון.</p><div class="guide"><h3>שלב א׳ – תכנון</h3><ol><li>מה יש להחזיר כאשר <code>head == null</code>?</li><li>כיצד יוצרים את החוליה הראשונה של השרשרת החדשה?</li><li>אילו מצביעים דרושים למעבר על המקור ולבניית העותק?</li><li>כיצד שומרים את ראש השרשרת החדשה כדי להחזיר אותו בסיום?</li><li>מדוע <code>Node&lt;Integer&gt; b = a;</code> אינה יוצרת עותק?</li></ol></div><p><b>שלב ב׳ – מימוש:</b> כתבו את <code>copy</code>.</p><div class="test"><h3>בדיקה באמצעות main</h3><p>העתיקו את הקוד ובדקו את הפעולה שכתבתם.</p><pre class="java">public static void main(String[] args) {
+    Node&lt;Integer&gt; a = new Node&lt;&gt;(5, new Node&lt;&gt;(9, new Node&lt;&gt;(2)));
+
+    Node&lt;Integer&gt; b = copy(a);
+    System.out.println(&quot;Original: &quot; + a);
+    System.out.println(&quot;Copy: &quot; + b);
+
+    // Change only the original
+    a.setValue(100);
+    System.out.println(&quot;After change:&quot;);
+    System.out.println(a);
+    System.out.println(b);
+
+    // Empty list
+    Node&lt;Integer&gt; c = copy(null);
+    System.out.println(c);
+}</pre></div><footer>חוליות של מספרים – תרגיל 2 | עמוד 3 מתוך 8</footer></section><section class="page" id="q4"><header><div class="kicker">כיתה י״א · מבני נתונים · NODE</div><h1>שאלה 4א׳ – הוספה לשרשרת ממוינת</h1></header><div class="task"><p>כתבו פעולה המקבלת שרשרת ממוינת בסדר עולה (לא יורד) של מספרים שלמים ומספר שלם <code>num</code>. הפעולה תיצור חוליה חדשה ותכניס אותה למקום המתאים כך שהשרשרת תישאר ממוינת. החזירו את ראש השרשרת. יש לטפל גם בשרשרת ריקה ולאפשר ערכים כפולים.</p><pre class="signature">public static Node&lt;Integer&gt; insertSorted(Node&lt;Integer&gt; head, int num)</pre></div><table><thead><tr><th>שרשרת מקורית</th><th>מספר</th><th>לאחר ההוספה</th></tr></thead><tbody><tr><td><span class="chain" dir="ltr"><span class="node">2</span><span class="arrow">→</span><span class="node">5</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="null">null</span></span></td><td>7</td><td><span class="chain" dir="ltr"><span class="node">2</span><span class="arrow">→</span><span class="node">5</span><span class="arrow">→</span><span class="node">7</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="null">null</span></span></td></tr><tr><td><span class="chain" dir="ltr"><span class="node">2</span><span class="arrow">→</span><span class="node">5</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="null">null</span></span></td><td>1</td><td><span class="chain" dir="ltr"><span class="node">1</span><span class="arrow">→</span><span class="node">2</span><span class="arrow">→</span><span class="node">5</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="null">null</span></span></td></tr><tr><td><span class="chain" dir="ltr"><span class="node">2</span><span class="arrow">→</span><span class="node">5</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="null">null</span></span></td><td>12</td><td><span class="chain" dir="ltr"><span class="node">2</span><span class="arrow">→</span><span class="node">5</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="node">12</span><span class="arrow">→</span><span class="null">null</span></span></td></tr><tr><td><span class="chain" dir="ltr"><span class="node">2</span><span class="arrow">→</span><span class="node">5</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="null">null</span></span></td><td>5</td><td><span class="chain" dir="ltr"><span class="node">2</span><span class="arrow">→</span><span class="node">5</span><span class="arrow">→</span><span class="node">5</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="null">null</span></span></td></tr><tr><td><span class="chain" dir="ltr"><span class="null">null</span></span></td><td>7</td><td><span class="chain" dir="ltr"><span class="node">7</span><span class="arrow">→</span><span class="null">null</span></span></td></tr></tbody></table><div class="guide"><h3>שלב א׳ – תכנון</h3><ol><li>שרשרת ריקה: כיצד מזהים אותה, איזו חוליה יוצרים ומה מחזירים?</li><li>הוספה בתחילת השרשרת: כיצד יוצרים ראש חדש ולאן מצביע <code>next</code> של החוליה החדשה?</li><li>הוספה באמצע: כיצד מוצאים את החוליה שלפניה או אחריה מוסיפים, בלי לאבד את המשך השרשרת?</li><li>הוספה בסוף: כיצד מזהים את הסוף ומהו <code>next</code> של החוליה החדשה?</li></ol></div><p><b>שלב ב׳ – מימוש:</b> כתבו את <code>insertSorted</code>.</p><div class="test"><h3>בדיקה באמצעות main</h3><p>העתיקו את הקוד ובדקו את הפעולה שכתבתם.</p><pre class="java">public static void main(String[] args) {
+    Node&lt;Integer&gt; a = new Node&lt;&gt;(2, new Node&lt;&gt;(5, new Node&lt;&gt;(9)));
+    Node&lt;Integer&gt; b = new Node&lt;&gt;(2, new Node&lt;&gt;(5, new Node&lt;&gt;(9)));
+    Node&lt;Integer&gt; c = new Node&lt;&gt;(2, new Node&lt;&gt;(5, new Node&lt;&gt;(9)));
+    Node&lt;Integer&gt; d = new Node&lt;&gt;(2, new Node&lt;&gt;(5, new Node&lt;&gt;(9)));
+    Node&lt;Integer&gt; e = null;
+
+    a = insertSorted(a, 7);
+    b = insertSorted(b, 1);
+    c = insertSorted(c, 12);
+    d = insertSorted(d, 5);
+    e = insertSorted(e, 7);
+
+    System.out.println(&quot;A: &quot; + a);
+    System.out.println(&quot;B: &quot; + b);
+    System.out.println(&quot;C: &quot; + c);
+    System.out.println(&quot;D: &quot; + d);
+    System.out.println(&quot;E: &quot; + e);
+}</pre></div><footer>חוליות של מספרים – תרגיל 2 | עמוד 4 מתוך 8</footer></section><section class="page" id="q5"><header><div class="kicker">כיתה י״א · מבני נתונים · NODE</div><h1>שאלה 4ב׳ – מיון שרשרת חוליות</h1></header><div class="task"><p>כתבו פעולה המקבלת שרשרת חוליות של מספרים שלמים שאינה בהכרח ממוינת. הפעולה תחזיר שרשרת <b>חדשה</b> המכילה את כל הערכים (כולל כפילויות) בסדר עולה. אין לשנות את השרשרת המקורית. חובה להשתמש ב־<code>insertSorted</code> מסעיף א׳.</p><pre class="signature">public static Node&lt;Integer&gt; sortList(Node&lt;Integer&gt; head)</pre></div><div class="examples"><div class="example-row"><span>שרשרת מקורית</span><span class="chain" dir="ltr"><span class="node">8</span><span class="arrow">→</span><span class="node">3</span><span class="arrow">→</span><span class="node">7</span><span class="arrow">→</span><span class="node">1</span><span class="arrow">→</span><span class="node">5</span><span class="arrow">→</span><span class="null">null</span></span></div><div class="example-row"><span>שרשרת מוחזרת</span><span class="chain" dir="ltr"><span class="node">1</span><span class="arrow">→</span><span class="node">3</span><span class="arrow">→</span><span class="node">5</span><span class="arrow">→</span><span class="node">7</span><span class="arrow">→</span><span class="node">8</span><span class="arrow">→</span><span class="null">null</span></span></div></div><div class="guide"><h3>שלב א׳ – תכנון</h3><ol><li>כיצד יוצרים שרשרת חדשה וריקה?</li><li>כיצד עוברים על כל חוליות המקור?</li><li>כיצד מכניסים כל ערך למקום הנכון בעזרת <code>insertSorted</code>?</li><li>מדוע חייבים לשמור את הערך המוחזר מהפעולה?</li><li>מה יש להחזיר עבור מקור ריק?</li></ol></div><p><b>שלב ב׳ – מימוש:</b> כתבו את <code>sortList</code> בעזרת <code>insertSorted</code>.</p><div class="test"><h3>בדיקה באמצעות main</h3><p>העתיקו את הקוד ובדקו את הפעולה שכתבתם.</p><pre class="java">public static void main(String[] args) {
+    Node&lt;Integer&gt; a =
+        new Node&lt;&gt;(8, new Node&lt;&gt;(3,
+        new Node&lt;&gt;(7, new Node&lt;&gt;(1,
+        new Node&lt;&gt;(5)))));
+    Node&lt;Integer&gt; b =
+        new Node&lt;&gt;(4, new Node&lt;&gt;(4,
+        new Node&lt;&gt;(2,
+        new Node&lt;&gt;(9))));
+    Node&lt;Integer&gt; c = null;
+
+    Node&lt;Integer&gt; sortedA = sortList(a);
+    Node&lt;Integer&gt; sortedB = sortList(b);
+    Node&lt;Integer&gt; sortedC = sortList(c);
+
+    System.out.println(&quot;Original A: &quot; + a);
+    System.out.println(&quot;Sorted A: &quot; + sortedA);
+    System.out.println(&quot;Original B: &quot; + b);
+    System.out.println(&quot;Sorted B: &quot; + sortedB);
+    System.out.println(&quot;Sorted C: &quot; + sortedC);
+}</pre></div><footer>חוליות של מספרים – תרגיל 2 | עמוד 5 מתוך 8</footer></section><section class="page" id="q6"><header><div class="kicker">כיתה י״א · מבני נתונים · NODE</div><h1>שאלה 5 – מחיקת כפילויות בשרשרת</h1></header><div class="task"><p>כתבו פעולה המקבלת שרשרת חוליות של מספרים שלמים ומוחקת ממנה את הכפילויות כך שכל ערך יופיע לכל היותר פעם אחת. השאירו את ההופעה הראשונה של כל ערך ושמרו על סדר הערכים המקורי. החזירו את ראש השרשרת. חובה להשתמש ב־<code>removeAll</code> משאלה 1.</p><pre class="signature">public static Node&lt;Integer&gt; removeDuplicates(Node&lt;Integer&gt; head)</pre></div><div class="examples"><div class="example-row"><span>שרשרת מקורית</span><span class="chain" dir="ltr"><span class="node">4</span><span class="arrow">→</span><span class="node">7</span><span class="arrow">→</span><span class="node">4</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="node">7</span><span class="arrow">→</span><span class="node">7</span><span class="arrow">→</span><span class="node">2</span><span class="arrow">→</span><span class="node">4</span><span class="arrow">→</span><span class="null">null</span></span></div><div class="example-row"><span>לאחר מחיקה</span><span class="chain" dir="ltr"><span class="node">4</span><span class="arrow">→</span><span class="node">7</span><span class="arrow">→</span><span class="node">9</span><span class="arrow">→</span><span class="node">2</span><span class="arrow">→</span><span class="null">null</span></span></div></div><p><b>רמז:</b> כאשר המצביע <code>p</code> נמצא על החוליה הראשונה, יש למחוק את ההופעות הנוספות של ערכה בלבד. אם נזמן <code>removeAll</code> על כל השרשרת, גם ההופעה הראשונה תימחק.</p><div class="guide"><h3>שלב א׳ – תכנון</h3><ol><li>הגדירו מצביע <code>p</code> לראש השרשרת. על איזו תת־שרשרת יש לזמן את <code>removeAll</code>?</li><li>איזה ערך יש להעביר כפרמטר השני?</li><li>כיצד מחברים בעזרת <code>setNext</code> את השרשרת המוחזרת לחוליה הנוכחית?</li><li>לאיזו חוליה מתקדמים ומתי הלולאה מסתיימת?</li><li>כיצד מטפלים בשרשרת ריקה או בעלת חוליה בודדת?</li></ol></div><p><b>חשוב:</b> <code>removeAll</code> מוגדרת לשרשרת לא ריקה בלבד. לפני כל זימון ודאו שהשרשרת הנשלחת אינה <code>null</code>.</p><p><b>שלב ב׳ – מימוש:</b> כתבו את <code>removeDuplicates</code>.</p><div class="test"><h3>בדיקה באמצעות main</h3><p>העתיקו את הקוד ובדקו את הפעולה שכתבתם.</p><pre class="java">public static void main(String[] args) {
+    Node&lt;Integer&gt; a =
+        new Node&lt;&gt;(4, new Node&lt;&gt;(7,
+        new Node&lt;&gt;(4, new Node&lt;&gt;(9,
+        new Node&lt;&gt;(7, new Node&lt;&gt;(7,
+        new Node&lt;&gt;(2,
+        new Node&lt;&gt;(4))))))));
+    Node&lt;Integer&gt; b = new Node&lt;&gt;(5, new Node&lt;&gt;(5, new Node&lt;&gt;(5)));
+    Node&lt;Integer&gt; c = new Node&lt;&gt;(1, new Node&lt;&gt;(2, new Node&lt;&gt;(3)));
+    Node&lt;Integer&gt; d = new Node&lt;&gt;(8);
+    Node&lt;Integer&gt; e = null;
+
+    a = removeDuplicates(a);
+    b = removeDuplicates(b);
+    c = removeDuplicates(c);
+    d = removeDuplicates(d);
+    e = removeDuplicates(e);
+
+    System.out.println(&quot;A: &quot; + a);
+    System.out.println(&quot;B: &quot; + b);
+    System.out.println(&quot;C: &quot; + c);
+    System.out.println(&quot;D: &quot; + d);
+    System.out.println(&quot;E: &quot; + e);
+}</pre></div><footer>חוליות של מספרים – תרגיל 2 | עמוד 6 מתוך 8</footer></section><section class="page" id="q7"><header><div class="kicker">כיתה י״א · מבני נתונים · NODE</div><h1>שאלה 6א׳ – עותק הפוך באמצעות מערך</h1></header><div class="task"><p>כתבו פעולה המקבלת שרשרת חוליות של מספרים שלמים ומחזירה עותק חדש המכיל את אותם הערכים בסדר הפוך. אין לשנות את השרשרת המקורית. בסעיף זה יש להשתמש במערך ובפעולות העזר <code>length</code> ו־<code>insertAtEnd</code>.</p><pre class="signature">public static Node&lt;Integer&gt; copyReverseA(Node&lt;Integer&gt; head)</pre></div><div class="examples"><div class="example-row"><span>שרשרת מקורית</span><span class="chain" dir="ltr"><span class="node">3</span><span class="arrow">→</span><span class="node">8</span><span class="arrow">→</span><span class="node">2</span><span class="arrow">→</span><span class="node">6</span><span class="arrow">→</span><span class="null">null</span></span></div><div class="example-row"><span>שרשרת מוחזרת</span><span class="chain" dir="ltr"><span class="node">6</span><span class="arrow">→</span><span class="node">2</span><span class="arrow">→</span><span class="node">8</span><span class="arrow">→</span><span class="node">3</span><span class="arrow">→</span><span class="null">null</span></span></div></div><h3>פעולות עזר</h3><p>לרשותכם הפעולה הבאה לחישוב אורך השרשרת:</p><pre class="java">public static int length(Node&lt;Integer&gt; head) {
+    int count = 0;
+    Node&lt;Integer&gt; p = head;
+    while (p != null) {
+        count++;
+        p = p.getNext();
+    }
+    return count;
+}</pre><p>השתמשו גם בפעולה משאלה 2:</p><pre class="signature">public static Node&lt;Integer&gt; insertAtEnd(Node&lt;Integer&gt; head, int num)</pre><div class="guide"><h3>שלב א׳ – תכנון</h3><ol><li>חשבו את מספר החוליות בעזרת <code>length</code>. מדוע צריך לדעת את האורך מראש?</li><li>צרו מערך של מספרים שלמים בגודל המתאים. עברו על השרשרת והעתיקו למערך את ערכיה.</li><li>הגדירו שרשרת חדשה וריקה. עברו על המערך מסופו לתחילתו. מדוע בסדר זה?</li><li>בכל מעבר הוסיפו את הערך לסוף השרשרת באמצעות <code>insertAtEnd</code>. מדוע צריך לשמור את הערך המוחזר?</li><li>החזירו את ראש השרשרת החדשה. מה יוחזר אם המקור ריק?</li></ol></div><p><b>שלב ב׳ – מימוש:</b> כתבו את <code>copyReverseA</code>. את קוד הבדיקה לשני הסעיפים תמצאו בסוף שאלה 6ב׳.</p><footer>חוליות של מספרים – תרגיל 2 | עמוד 7 מתוך 8</footer></section><section class="page" id="q8"><header><div class="kicker">כיתה י״א · מבני נתונים · NODE</div><h1>שאלה 6ב׳ – עותק הפוך רקורסיבי</h1></header><div class="task"><p>כתבו פעולה <b>רקורסיבית</b> המקבלת שרשרת חוליות ומחזירה עותק חדש בסדר הפוך. אין לשנות את המקור. בגוף הפעולה אין להשתמש במערך או בלולאה; מותר לזמן את <code>insertAtEnd</code> משאלה 2.</p><pre class="signature">public static Node&lt;Integer&gt; copyReverseB(Node&lt;Integer&gt; head)</pre></div><h3>הרעיון הרקורסיבי</h3><div class="examples"><div class="example-row"><span>השרשרת המקורית</span><span class="chain" dir="ltr"><span class="node">3</span><span class="arrow">→</span><span class="node">8</span><span class="arrow">→</span><span class="node">2</span><span class="arrow">→</span><span class="node">6</span><span class="arrow">→</span><span class="null">null</span></span></div><div class="example-row"><span>שאר השרשרת</span><span class="chain" dir="ltr"><span class="node">8</span><span class="arrow">→</span><span class="node">2</span><span class="arrow">→</span><span class="node">6</span><span class="arrow">→</span><span class="null">null</span></span></div><div class="example-row"><span>עותק הפוך של השאר</span><span class="chain" dir="ltr"><span class="node">6</span><span class="arrow">→</span><span class="node">2</span><span class="arrow">→</span><span class="node">8</span><span class="arrow">→</span><span class="null">null</span></span></div><div class="example-row"><span>הוספת 3 לסוף</span><span class="chain" dir="ltr"><span class="node">6</span><span class="arrow">→</span><span class="node">2</span><span class="arrow">→</span><span class="node">8</span><span class="arrow">→</span><span class="node">3</span><span class="arrow">→</span><span class="null">null</span></span></div></div><div class="guide"><h3>שלב א׳ – תכנון</h3><ol><li>מהו תנאי העצירה ומה מוחזר עבור <code>head == null</code>?</li><li>כיצד מזמנים את הפעולה עבור שאר השרשרת ומה יוחזר מהזימון?</li><li>כיצד מוסיפים את הערך הנוכחי לסוף השרשרת המוחזרת?</li><li>מדוע ההוספה מתבצעת בחזרה מהרקורסיה ולא בירידה?</li><li>מה מוחזר בסיום הפעולה?</li></ol></div><p><b>שלב ב׳ – מימוש:</b> כתבו את <code>copyReverseB</code>.</p><div class="test"><h3>בדיקה באמצעות main</h3><p>העתיקו את הקוד ובדקו את הפעולה שכתבתם.</p><pre class="java">public static void main(String[] args) {
+    Node&lt;Integer&gt; a =
+        new Node&lt;&gt;(3, new Node&lt;&gt;(8,
+        new Node&lt;&gt;(2,
+        new Node&lt;&gt;(6))));
+    Node&lt;Integer&gt; b = new Node&lt;&gt;(5);
+    Node&lt;Integer&gt; c = null;
+
+    System.out.println(&quot;Original A: &quot; + a);
+    System.out.println(&quot;Array A: &quot; + copyReverseA(a));
+    System.out.println(&quot;Recursive A: &quot; + copyReverseB(a));
+
+    System.out.println(&quot;Original B: &quot; + b);
+    System.out.println(&quot;Array B: &quot; + copyReverseA(b));
+    System.out.println(&quot;Recursive B: &quot; + copyReverseB(b));
+
+    System.out.println(&quot;Array C: &quot; + copyReverseA(c));
+    System.out.println(&quot;Recursive C: &quot; + copyReverseB(c));
+
+    // Verify that the original list was not changed
+    System.out.println(&quot;Original A after: &quot; + a);
+}</pre></div><footer>חוליות של מספרים – תרגיל 2 | עמוד 8 מתוך 8</footer></section></body></html>
