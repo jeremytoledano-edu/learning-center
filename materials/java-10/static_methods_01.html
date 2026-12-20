@@ -1,0 +1,70 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="learning-topic" content="פעולות">
+<meta name="learning-type" content="practice">
+<meta name="description" content="15 שאלות הבנת קוד ו-30 זימונים: פעולות המחזירות ערך ופעולות המזמנות פעולות אחרות.">
+<meta name="keywords" content="Java, static, return, main, פעולות, מעקב">
+<title>דף עבודה 01 – הבנת פעולות סטטיות ב־Java</title><style>@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#111;margin:0 auto;max-width:185mm;line-height:1.3}h1{font-size:23px;margin:0 0 8px}h2{font-size:17px;margin:8px 0}p{margin:5px 0;font-size:14px}section{padding:7px 0;border-bottom:1px solid #aaa;break-inside:avoid}h3{font-size:15px;margin:0 0 4px}pre{direction:ltr;text-align:left;font:12px/1.25 Consolas,monospace;margin:0;white-space:pre-wrap} .pair{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;direction:ltr;align-items:center}.calls{border-left:1px solid #bbb;padding-left:10px}.out{direction:rtl;font-size:12px;margin:5px 0 9px}.page{break-after:page}.page:last-child{break-after:auto}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #999;padding:7px;text-align:center}td code{direction:ltr;display:inline-block;font-size:14px}footer{font-size:11px;color:#555;margin-top:10px} @media screen{body{padding:15px}.page{margin-bottom:25px}}</style></head><body><div class="page"><h1>דף עבודה 01 – הבנת פעולות סטטיות ב־Java</h1><p>שם: ____________________　 כיתה: __________　 תאריך: __________</p><p>עקבו אחר הקוד וכתבו את הפלט של כל זימון מתוך main, ללא הרצת התוכנית.</p><h2>חלק א – פעולות בסיסיות</h2><section><h3>שאלה 1</h3><div class="pair"><pre>public static int f1(int x) {
+    return x * 2 + 3;
+}</pre><div class="calls"><pre>System.out.println(f1(5));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f1(10));</pre><div class="out">פלט: __________________</div></div></div></section><section><h3>שאלה 2</h3><div class="pair"><pre>public static int f2(int a, int b) {
+    return a * a + b;
+}</pre><div class="calls"><pre>System.out.println(f2(3, 4));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f2(5, 2));</pre><div class="out">פלט: __________________</div></div></div></section><section><h3>שאלה 3</h3><div class="pair"><pre>public static boolean f3(int n) {
+    return n % 2 == 0;
+}</pre><div class="calls"><pre>System.out.println(f3(14));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f3(17));</pre><div class="out">פלט: __________________</div></div></div></section><section><h3>שאלה 4</h3><div class="pair"><pre>public static int f4(int a, int b) {
+    if (a &gt; b)
+        return a - b;
+    return b - a;
+}</pre><div class="calls"><pre>System.out.println(f4(12, 5));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f4(4, 10));</pre><div class="out">פלט: __________________</div></div></div></section><section><h3>שאלה 5</h3><div class="pair"><pre>public static int f5(int n) {
+    int x = n % 10;
+    int y = n / 10;
+    return x + y;
+}</pre><div class="calls"><pre>System.out.println(f5(73));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f5(29));</pre><div class="out">פלט: __________________</div></div></div></section><footer>עמוד 1 מתוך 3</footer></div><div class="page"><h1>דף עבודה 01 – הבנת פעולות סטטיות ב־Java</h1><h2>חלק א – פעולות בסיסיות</h2><section><h3>שאלה 6</h3><div class="pair"><pre>public static double f6(int a, int b) {
+    return (a + b) / 2.0;
+}</pre><div class="calls"><pre>System.out.println(f6(4, 9));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f6(10, 20));</pre><div class="out">פלט: __________________</div></div></div></section><section><h3>שאלה 7</h3><div class="pair"><pre>public static int f7(int n) {
+    int sum = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        sum += i;
+    }
+    return sum;
+}</pre><div class="calls"><pre>System.out.println(f7(4));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f7(6));</pre><div class="out">פלט: __________________</div></div></div></section><section><h3>שאלה 8</h3><div class="pair"><pre>public static int f8(int n) {
+    int count = 0;
+    while (n &gt; 0) {
+        count++;
+        n = n / 10;
+    }
+    return count;
+}</pre><div class="calls"><pre>System.out.println(f8(527));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f8(80421));</pre><div class="out">פלט: __________________</div></div></div></section><section><h3>שאלה 9</h3><div class="pair"><pre>public static int f9(String s, char ch) {
+    int count = 0;
+    for (int i = 0; i &lt; s.length(); i++) {
+        if (s.charAt(i) == ch)
+            count++;
+    }
+    return count;
+}</pre><div class="calls"><pre>System.out.println(f9(&quot;banana&quot;, &#x27;a&#x27;));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f9(&quot;hello&quot;, &#x27;l&#x27;));</pre><div class="out">פלט: __________________</div></div></div></section><section><h3>שאלה 10</h3><div class="pair"><pre>public static String f10(String s) {
+    String st = &quot;&quot;;
+    for (int i = 0; i &lt; s.length(); i++) {
+        st = s.charAt(i) + st;
+    }
+    return st;
+}</pre><div class="calls"><pre>System.out.println(f10(&quot;JAVA&quot;));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f10(&quot;12345&quot;));</pre><div class="out">פלט: __________________</div></div></div></section><footer>עמוד 2 מתוך 3</footer></div><div class="page"><h1>דף עבודה 01 – הבנת פעולות סטטיות ב־Java</h1><h2>חלק ב – פעולות המזמנות פעולות אחרות</h2><p>היעזרו בפעולות משאלות 1–10 כדי לעקוב אחר הערכים המוחזרים.</p><section><h3>שאלה 11</h3><div class="pair"><pre>public static int f11(int n) {
+    int x = f1(n);
+    return x + f1(x);
+}</pre><div class="calls"><pre>System.out.println(f11(2));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f11(4));</pre><div class="out">פלט: __________________</div></div></div></section><section><h3>שאלה 12</h3><div class="pair"><pre>public static int f12(int a, int b) {
+    if (f3(a))
+        return f4(a, b);
+    return f2(a, b);
+}</pre><div class="calls"><pre>System.out.println(f12(8, 3));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f12(5, 2));</pre><div class="out">פלט: __________________</div></div></div></section><section><h3>שאלה 13</h3><div class="pair"><pre>public static int f13(int n) {
+    int sum = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        if (f3(i))
+            sum += f1(i);
+    }
+    return sum;
+}</pre><div class="calls"><pre>System.out.println(f13(4));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f13(7));</pre><div class="out">פלט: __________________</div></div></div></section><section><h3>שאלה 14</h3><div class="pair"><pre>public static int f14(int a, int b) {
+    int x = f8(a);
+    int y = f8(b);
+    return f7(x + y);
+}</pre><div class="calls"><pre>System.out.println(f14(123, 45));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f14(7, 1234));</pre><div class="out">פלט: __________________</div></div></div></section><section><h3>שאלה 15</h3><div class="pair"><pre>public static boolean f15(String s) {
+    String st = f10(s);
+    if (s.equals(st))
+        return true;
+    return f9(s, &#x27;a&#x27;) &gt; 2;
+}</pre><div class="calls"><pre>System.out.println(f15(&quot;level&quot;));</pre><div class="out">פלט: __________________</div><pre>System.out.println(f15(&quot;apple&quot;));</pre><div class="out">פלט: __________________</div></div></div></section><footer>עמוד 3 מתוך 3</footer></div></body></html>
